@@ -1,0 +1,38 @@
+ID,Event / date,Comet,Verdict,Status
+F01,"1402 Feb-Mar (Great Comet of 1402, C/1402 D1)","C/1743 X1 (de Cheseaux), return n=1",strong,"Previously published: Hiorter 1746, Olbers, Holetschek; Meyer & Kronk 2025 (back-integration, T ~1402-03-25). Independently confirmed here. (records/literature_known_ids.csv wrongly marks it 'disputed'.)"
+F02,676 Aug-Oct (C/676 P1),"C/1743 X1 (de Cheseaux), return n=3",strong,"Previously published: Meyer & Kronk 2025 (their favoured previous apparition, T 676-11-04)."
+F03,1500 Apr-Jul (C/1500 H1),"C/1861 J1 (Tebbutt), return n=1",strong,"Previously published: Hasegawa & Nakano 1995 (PASJ 47, 699); Branham 2014 (RMxAA 50, 109; 'highly probable', P 361 yr). Confirmed."
+F04,1110 May-Jul (C/1110 K1),"C/1861 J1 (Tebbutt), return n=2",plausible-to-strong (best current fit),"NEW (not proposed before, as far as we found). Competes with the published 273P/Pons-Gambart link (Kanda 1972; Hasegawa 1979, parabola from 3 rough positions)."
+F05,1032 Jul / 1034 Sep,"C/1743 X1 (de Cheseaux), return n=2",plausible (1032 and 1034 equally good),1032: proposed by Hiorter / listed by Meyer & Kronk 2025 (who prefer 676 over 1032). 1034 as the n=2 return: new alternative.
+F06,336 Feb,"C/1743 X1 (de Cheseaux), return n=4",weak-to-plausible,Listed by Meyer & Kronk 2025.
+F07,149 Sep-Oct,"C/1807 R1 (Great Comet of 1807), return n=1",plausible,NEW (no published previous apparition found).
+F08,-109 (110 BC) summer-autumn,"C/1858 L1 (Donati), return n=1",plausible,NEW (no published previous apparition found).
+F09,"1106 Feb-Mar (X/1106 C1, Great Comet of 1106)",Kreutz sungrazer (parent of C/1843 D1 per Sekanina 2025),strong (as a Kreutz member); plausible as the C/1843 D1 parent,"Published: Marsden 1967 (Kreutz parent ~1106); Sekanina 2025 arXiv:2505.14662 (1106 -> C/1843 D1, T 1106-02-02)."
+F10,1138 Sep (Song comet),Kreutz: previous perihelion of C/1882 R1 parent,plausible,"Published: Sekanina 2025 (T 1138-08-01, P 754 yr)."
+F11,~1118 (Ikeya-Seki previous return),C/1965 S1-A (Ikeya-Seki),plausible (via 1106 or 1138),Published: Sekanina & Kracht 2022 arXiv:2206.10827 (~1140).
+F12,-372/-371 winter (Aristotle's comet),Kreutz progenitor,plausible (non-specific),Published: classical candidate (e.g. Sekanina & Chodas 2007).
+F13,1273 Feb,"153P/Ikeya-Zhang, return n=2",plausible,"Published: Hasegawa & Nakano 2003 (MNRAS 345, 883; T 1273-02-05)."
+F14,877 Feb (Japanese guest star 'in Bi'),"153P/Ikeya-Zhang, return n=3",plausible (single position),Published: Hasegawa & Nakano 2003 (T 877-02-14.7).
+F15,877 Jun-Jul (Tang broom star),153P/Ikeya-Zhang n=3,rejected,Correction to our own match file (match-700-899 E877 had KNOWN-CONFIRMED).
+F16,"'1265' Jul-Aug (al-Yunini, al-Dhahabi)",C/1264 N1 (not 153P),rejected as 153P / as a separate comet,NEW dating correction (no published discussion found).
+F17,1273-04-09 (Yuan guest star),153P/Ikeya-Zhang,rejected,-
+F18,1661-12-13 .. 1662-01-01 (Korean moving 'guest star' in 女/虛),uncatalogued comet (no orbit),"plausible (probably a real, previously uncatalogued comet)","NEW as far as we found (Kronk/literature file list only C/1661 C1 for 1661; Pankenier, Xu & Jiang 2008 not checked)."
+F19,1673-03-10 (Qing 'strange star' in 婁) / 1672,C/1672 E1 (Hevelius) with a compound date error,weak-to-plausible,NEW suggestion (no published link found).
+F20,"1138-07-23 .. 1139-01-24 (guest star out of 奎 to 傳舍, 185 days)",duplicate of SN 1181 (misfiled under Shaoxing 8),reclassified (not a new object),Corrected after review: Wenxian tongkao account is SN 1181 (see Schaefer 2023; master rows M01221/22)
+F21,Song huiyao '1123' and '1111' comets,comet of 1106 / comet of 1056 (misfiled),rejected (as separate comets),Data correction found in this project (SHY mis-era filings).
+F22,'1600' Korean guest star in 尾,SN 1604 (Kepler's supernova),rejected (as a comet / new object),Data correction (KASI itself flags it).
+F23,1108 (Syriac 1 June; Ibn 'Idhari; Ibn al-Athir s.a. 501),uncatalogued comet?,plausible (speculative),Not found in the catalogues we could reach.
+F24,1474 Aug-Sep (Ibn Iyas),uncatalogued comet?,weak-to-plausible (single witness),Not found in the catalogues we could reach.
+F25,1460-02 / 1555-10 / 1618-03 (Vietnam 翼; Shanxi 昴->斗; Shandong 虛),no catalogue orbit fits,"weak-to-plausible (uncatalogued, speculative)",vietnam-037 is in Ho 1962 (No. 28) / Okazaki; the two gazetteer records not found in catalogues.
+F26,"1737-07 (Gazetteer, 婁)",109P/Swift-Tuttle (1737 return),strong (known return),"Return already published (1737 Kegler observation; Yau, Yeomans & Weissman 1994); this Chinese record may add a position (unverified)."
+F27,"1449-12 .. 1450-01 (C/1449 Y1, Toscanelli's comet)","C/1858 L1 (great Donati): impossible; C/1855 L1 (Donati 1855, period unknown): non-diagnostic",rejected (C/1858 L1); weak (C/1855 L1),E1449 is C/1449 Y1 (Toscanelli; orbit by Celoria).
+F28,373 (Former Qin 'Chiyou banner' comet),"C/1969 Y1 (Bennett), return n=1",rejected (373); weak (374 Tianshi),-
+F29,-612 (bo into the Northern Dipper) etc.,"C/1881 K1, return n=1 (~-567)",weak,-612 is also a (disputed) Halley candidate.
+F30,-2259 / -931,C/1995 O1 Hale-Bopp; C/1811 F1,rejected / untestable,Hale-Bopp previous perihelion -2250 (Sekanina & Kracht 2017).
+F31,965 / 1042 / 1146 / 1230,C/1882 R1 fragments A-D separate previous returns,rejected,-
+F32,1472 / 1477 / 1056 / 1499,C/1861 G1 Thatcher; C/1930 F1 Wilk; C/1861 J1 n=1 vs C/1499 Q1,"rejected (Thatcher 1472, Tebbutt 1499); weak (Wilk)",-
+F33,~1071 / ~1112 / ~1141,C/1936 O1 Kaho-Kozik-Lis; C/1983 H1 IRAS-Araki-Alcock; C/1963 A1 Ikeya,weak / rejected / weak,-
+F34,~602 / ~1402 / ~1609,C/1964 L1 Tomita-Gerber-Honda; C/1857 O1 Peters; C/1955 L1 Mrkos,weak (unidentified),-
+F35,-237 / -203 / -156,C/1769 P1 (Messier),rejected / weak-plausible / weak,-237 is Halley's -239/-240 apparition.
+F36,943-11 / 730-773,C/1965 S1-B (Kreutz); C/1931 P1 Ryves,weak / none,-
+F37,1661-02 / 1686-08 / 65-07 / 1304-12,C/1939 H1; C/1911 O1; C/1947 F1; C/1941 B1 or C/1955 L1,weak (needs altitude re-check),1661 is 153P (established); the others unpublished.

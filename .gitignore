@@ -1,0 +1,3 @@
+__pycache__/
+*.pyc
+fit_family_rerun*.csv

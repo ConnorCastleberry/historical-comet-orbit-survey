@@ -1,0 +1,7 @@
+# versions the scripts were tested with are given in README.md
+numpy
+pandas
+openpyxl
+matplotlib
+pyerfa
+rebound

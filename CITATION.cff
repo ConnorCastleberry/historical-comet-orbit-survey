@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it using the metadata below."
+type: software
+title: "Testing 2,334 historical comet records against back-integrated orbits of 257 comets: a strict grading scheme and the look-elsewhere problem"
+version: "1.0"
+authors:
+  - family-names: Castleberry
+    given-names: Connor
