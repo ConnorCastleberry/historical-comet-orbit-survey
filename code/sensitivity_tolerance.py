@@ -202,6 +202,13 @@ def main():
     with open(os.path.join(OUT, "sensitivity_orientation.csv"), "w", encoding="utf-8", newline="") as f:
         oc = ["event", "comet", "param", "delta", "n_obs", "base_n_ok", "n_ok", "dT_days", "base_days_ok", "days_ok"]
         w = csv.DictWriter(f, oc); w.writeheader(); [w.writerow(r) for r in orows]
+    # final grades: PLAUSIBLE events that fail the uniform altitude rule are WEAK (code/grades.py); the csv above
+    # keeps their rows with the workbook grade, and the summary below counts them as WEAK, not PLAUSIBLE
+    from grades import altitude_downgrades
+    down = set(altitude_downgrades())
+    for r in rows:
+        if r["event"] in down:
+            r["grade"] = "WEAK (altitude)"
     tested = [r for r in rows if "base_n_ok" in r]
     for g in ("STRONG", "PLAUSIBLE"):
         s = [r for r in tested if r["grade"].startswith(g)]

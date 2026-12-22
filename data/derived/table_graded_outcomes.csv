@@ -5,8 +5,8 @@ F03,1500 Apr-Jul (C/1500 H1),"C/1861 J1 (Tebbutt), return n=1",strong,"Previousl
 F04,1110 May-Jul (C/1110 K1),"C/1861 J1 (Tebbutt), return n=2",plausible-to-strong (best current fit),"NEW (not proposed before, as far as we found). Competes with the published 273P/Pons-Gambart link (Kanda 1972; Hasegawa 1979, parabola from 3 rough positions)."
 F05,1032 Jul / 1034 Sep,"C/1743 X1 (de Cheseaux), return n=2",plausible (1032 and 1034 equally good),1032: proposed by Hiorter / listed by Meyer & Kronk 2025 (who prefer 676 over 1032). 1034 as the n=2 return: new alternative.
 F06,336 Feb,"C/1743 X1 (de Cheseaux), return n=4",weak-to-plausible,Listed by Meyer & Kronk 2025.
-F07,149 Sep-Oct,"C/1807 R1 (Great Comet of 1807), return n=1",plausible,NEW (no published previous apparition found).
-F08,-109 (110 BC) summer-autumn,"C/1858 L1 (Donati), return n=1",plausible,NEW (no published previous apparition found).
+F07,149 Sep-Oct,"C/1807 R1 (Great Comet of 1807), return n=1",weak (plausible on review; fails the dark-sky altitude rule),NEW (no published previous apparition found).
+F08,-109 (110 BC) summer-autumn,"C/1858 L1 (Donati), return n=1",weak (plausible on review; fails the dark-sky altitude rule),NEW (no published previous apparition found).
 F09,"1106 Feb-Mar (X/1106 C1, Great Comet of 1106)",Kreutz sungrazer (parent of C/1843 D1 per Sekanina 2025),strong (as a Kreutz member); plausible as the C/1843 D1 parent,"Published: Marsden 1967 (Kreutz parent ~1106); Sekanina 2025 arXiv:2505.14662 (1106 -> C/1843 D1, T 1106-02-02)."
 F10,1138 Sep (Song comet),Kreutz: previous perihelion of C/1882 R1 parent,plausible,"Published: Sekanina 2025 (T 1138-08-01, P 754 yr)."
 F11,~1118 (Ikeya-Seki previous return),C/1965 S1-A (Ikeya-Seki),plausible (via 1106 or 1138),Published: Sekanina & Kracht 2022 arXiv:2206.10827 (~1140).

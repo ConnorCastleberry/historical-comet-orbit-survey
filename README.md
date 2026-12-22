@@ -20,7 +20,8 @@ code/            astro.py, mansions.py, match.py, ephem.py, nbody.py      orbit-
                  make_figures.py                                          paper tables and figures
                  uniform_obs.py                                           uniform encoding of every event from the catalogue + vectorised scan
                  placebo_null.py                                          Monte Carlo false-alarm (placebo) calibration (Sec. 6.1)
-                 altitude_pre1500.py                                      uniform dark-sky altitude check of STRONG/PLAUSIBLE events before 1501 (Sec. 7.3)
+                 altitude_pre1500.py                                      uniform dark-sky altitude check of STRONG/PLAUSIBLE events before 1501 (Sec. 3, 4, 7.3)
+                 grades.py                                                final grades: workbook grades plus the altitude rule (events failing it -> WEAK)
                  sensitivity_tolerance.py                                 tolerance, M1, orientation and non-gravitational sensitivity (Sec. 7.3)
 data/
   comet_records_master.csv, .xlsx   the 2,334-record catalogue (xlsx sheets: Findings, All records, Events, Candidates, Known links, Sources, Coverage matrix, README)
@@ -46,17 +47,17 @@ All commands are run from the repository root. Scripts import their sibling modu
 
 | Paper item | Command | Output | Run time |
 |---|---|---|---|
-| Table 1 (grades by period), Table 3 (graded outcomes), Table 4 and the promiscuous-comet list (look-elsewhere), Figures 1-3, headline counts | `python3 code/make_figures.py` (Fig. 3 needs placebo_summary.csv from placebo_null.py) | data/derived/table_grades_by_era.csv, table_graded_outcomes.csv, table_lookelsewhere.csv, table_promiscuous_comets.csv; figures/fig1_grades_by_era.png, fig2_lookelsewhere.png, fig3_placebo.png; counts on stdout | 4 s |
+| Table 1 (grades by period), Table 3 (graded outcomes), Table 4 and the promiscuous-comet list (look-elsewhere), Figures 1-3, headline counts | `python3 code/make_figures.py` (needs altitude_pre1500.csv from altitude_pre1500.py; Fig. 3 needs placebo_summary.csv from placebo_null.py) | data/derived/table_grades_by_era.csv, table_graded_outcomes.csv, event_grades.csv, table_lookelsewhere.csv, table_promiscuous_comets.csv; figures/fig1_grades_by_era.png, fig2_lookelsewhere.png, fig3_placebo.png; counts on stdout | 4 s |
 | Validation of the matching code and the N-body integration (Halley 837 and 1066, Swift-Tuttle, Tempel-Tuttle, Ikeya-Zhang, synthetic case) | `python3 code/validate.py > data/derived/validation_output.txt` | data/derived/validation_output.txt (identical to the machine-output section of data/validation.md) | 8 s |
 | Table 2 (the five STRONG events): rows of the Events sheet of the workbook | `python3 -c "import pandas as pd; e=pd.read_excel('data/comet_records_master.xlsx','Events'); print(e[e['Strict classification'].astype(str).str.startswith('STRONG')].iloc[:, :3].to_string())"` | five rows on stdout | 2 s |
 | Table 5 and Fig. 3 (placebo / false-alarm calibration: 85 events with >= 3 positional observations, 1,000 position-randomised (N1) and 1,000 track-rotated (N3) trials per event, 16 date-shifted trials (N2)) | `python3 code/placebo_null.py --n1 1000 --n2 16 --procs 4` | data/derived/placebo_events.csv, placebo_summary.csv, placebo_summary.txt | 4 min on 4 cores |
 | Sec. 6.1, position tolerance 6 deg instead of 3 | `python3 code/placebo_null.py --n1 400 --n2 4 --slop 6 --tag _slop6` | data/derived/placebo_*_slop6.* | 2 min on 4 cores |
-| Sec. 7.3, uniform dark-sky altitude filter for the STRONG and PLAUSIBLE events before 1501 | `python3 code/altitude_pre1500.py` | data/derived/altitude_pre1500.csv, .txt (and periodic_passages.json, the N-body passages of 1P, 55P, 12P, computed on the first run) | 10 s (plus about 1 min for the first N-body run) |
+| Sec. 3-4 and 7.3, uniform dark-sky altitude rule for the STRONG and PLAUSIBLE events before 1501 (run before make_figures.py) | `python3 code/altitude_pre1500.py` | data/derived/altitude_pre1500.csv, .txt (and periodic_passages.json, the N-body passages of 1P, 55P, 12P, computed on the first run) | 10 s (plus about 1 min for the first N-body run) |
 | Sec. 7.3, Table 6 (elongation, magnitude limit, M1, position tolerance), orientation +-2.5 deg and non-gravitational estimate | `python3 code/sensitivity_tolerance.py` (after altitude_pre1500.py) | data/derived/sensitivity_tolerance.csv, sensitivity_orientation.csv, sensitivity_summary.txt | 2 s |
 | Orbit library (Sec. 2): 218 comets from the JPL SBDB query, plus 39 historic and literature orbits | `python3 code/build_elements.py && python3 code/build_elements_historic.py && python3 code/add_literature_historic.py` | data/elements.csv, data/elements_historic.csv (rewritten byte-identically) | under 1 s |
 
-Expected output of `make_figures.py` (record level): STRONG 47, PLAUSIBLE 194, WEAK 558, NO FIT 681, REJECTED 11, NOT TESTED 843 (842 in the period bins of Table 1, plus one record without a year);
-event level: STRONG 5, PLAUSIBLE 47, WEAK 319, NO FIT 247. Look-elsewhere (Table 4): 234 events with one usable position, median 15 catalogued comets fitting completely, 10 events (4%) with a unique fit.
+Expected output of `make_figures.py` (record level): STRONG 47, PLAUSIBLE 178, WEAK 574, NO FIT 681, REJECTED 11, NOT TESTED 843 (842 in the period bins of Table 1, plus one record without a year);
+event level: STRONG 5, PLAUSIBLE 42, WEAK 324, NO FIT 247 (written to data/derived/event_grades.csv). These are the final grades: the workbook's grades with the uniform dark-sky altitude rule for events before 1501 applied (`code/grades.py`), which moves five PLAUSIBLE events (16 records) to WEAK: E0054 (110 BC, C/1858 L1), E0113 (AD 149, C/1807 R1), E0264 (607, 1P/Halley), E0352 (905, C/1855 L1) and E0422 (1080, C/1936 O1). The workbook columns "Strict classification" still hold the grades before this rule (194 PLAUSIBLE records, 47 events); `make_figures.py` therefore needs `data/derived/altitude_pre1500.csv` and must be run after `altitude_pre1500.py`. Look-elsewhere (Table 4): 234 events with one usable position, median 15 catalogued comets fitting completely, 10 events (4%) with a unique fit.
 
 ## Notes
 

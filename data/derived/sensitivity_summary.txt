@@ -7,15 +7,15 @@ STRONG: 5 events, 5 testable with the uniform encoding; 2 reach >= 3 satisfied o
     M1 + 0.5    : keep fit 5/5; keep >= 3 satisfied 2/2
     pos tol 1.5 : keep fit 5/5; keep >= 3 satisfied 2/2
     pos tol 6   : keep fit 5/5; keep >= 3 satisfied 2/2
-PLAUSIBLE: 47 events, 39 testable with the uniform encoding; 8 reach >= 3 satisfied observations at baseline.
-    elong 10    : keep fit 39/39; keep >= 3 satisfied 8/8
-    elong 20    : keep fit 39/39; keep >= 3 satisfied 8/8
-    m < 3       : keep fit 30/39; keep >= 3 satisfied 4/8
-    m < 5       : keep fit 39/39; keep >= 3 satisfied 8/8
-    M1 - 0.5    : keep fit 39/39; keep >= 3 satisfied 8/8
-    M1 + 0.5    : keep fit 35/39; keep >= 3 satisfied 6/8
-    pos tol 1.5 : keep fit 38/39; keep >= 3 satisfied 8/8
-    pos tol 6   : keep fit 39/39; keep >= 3 satisfied 8/8
+PLAUSIBLE: 42 events, 34 testable with the uniform encoding; 8 reach >= 3 satisfied observations at baseline.
+    elong 10    : keep fit 34/34; keep >= 3 satisfied 8/8
+    elong 20    : keep fit 34/34; keep >= 3 satisfied 8/8
+    m < 3       : keep fit 25/34; keep >= 3 satisfied 4/8
+    m < 5       : keep fit 34/34; keep >= 3 satisfied 8/8
+    M1 - 0.5    : keep fit 34/34; keep >= 3 satisfied 8/8
+    M1 + 0.5    : keep fit 30/34; keep >= 3 satisfied 6/8
+    pos tol 1.5 : keep fit 33/34; keep >= 3 satisfied 8/8
+    pos tol 6   : keep fit 34/34; keep >= 3 satisfied 8/8
 STRONG events, days of T satisfying the baseline count (window fraction = days / window):
   E0285 C/1743 X1 (Great comet, de C base 2/2 obs: baseline 2 (12.0 d, wf 3.1e-05), elong 10 2 (12.0 d, wf 3.1e-05), elong 20 2 (12.0 d, wf 3.1e-05), m < 3 2 (12.0 d, wf 3.1e-05), m < 5 2 (12.0 d, wf 3.1e-05), M1 - 0.5 2 (12.0 d, wf 3.1e-05), M1 + 0.5 2 (12.0 d, wf 3.1e-05), pos tol 1.5 2 (2.0 d, wf 5.1e-06), pos tol 6 2 (20.0 d, wf 5.1e-05)
   E0431 C/1843 D1 (Great March comet base 1/1 obs: baseline 1 (23.0 d, wf 1.1e-04), elong 10 1 (23.0 d, wf 1.1e-04), elong 20 1 (23.0 d, wf 1.1e-04), m < 3 1 (19.5 d, wf 9.5e-05), m < 5 1 (23.0 d, wf 1.1e-04), M1 - 0.5 1 (23.0 d, wf 1.1e-04), M1 + 0.5 1 (22.5 d, wf 1.1e-04), pos tol 1.5 1 (20.0 d, wf 9.8e-05), pos tol 6 1 (29.0 d, wf 1.4e-04)

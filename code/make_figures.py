@@ -1,4 +1,5 @@
-"""Figures and tables for the Icarus paper. Run from the repository root: python3 -I code/make_figures.py"""
+"""Figures and tables for the Icarus paper. Run from the repository root: python3 code/make_figures.py
+(after code/altitude_pre1500.py, whose output sets the altitude downgrades; see code/grades.py)"""
 import os, numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -9,6 +10,10 @@ d["sc"]=d["sc"].replace({"NO":"NO FIT","NOT":"NOT TESTED"})
 d.loc[d["Strict classification"]=="NOT A COMET (SN 1604)","sc"]="REJECTED"
 # Review-1 correction: M01166 (deep-encyclopedias-422, "1138 guest star") is SN 1181 misfiled; reclassify
 d.loc[d["Master ID"]=="M01166","sc"]="REJECTED"
+# Uniform dark-sky altitude rule before 1501 (code/grades.py): PLAUSIBLE records of events whose graded fit fails -> WEAK
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from grades import altitude_downgrades
+DOWN=altitude_downgrades(); md=d["Event ID"].isin(DOWN)&(d["sc"]=="PLAUSIBLE")
+print("altitude rule: events",DOWN,"records PLAUSIBLE -> WEAK:",int(md.sum())); d.loc[md,"sc"]="WEAK"
 order=["STRONG","PLAUSIBLE","WEAK","NO FIT","REJECTED","NOT TESTED"]
 bins=[-2000,-100,300,700,1000,1200,1400,1600,1900]
 labs=["before 100 BC","100 BC-AD 300","300-700","700-1000","1000-1200","1200-1400","1400-1600","after 1600"]
@@ -53,9 +58,14 @@ f=x.parse("Findings")[["ID","Event/date","Comet","Verdict","New or previously pu
 f.columns=["ID","Event / date","Comet","Verdict","Status"]
 m=f["ID"]=="F20"
 f.loc[m,["Comet","Verdict","Status"]]=["duplicate of SN 1181 (misfiled under Shaoxing 8)","reclassified (not a new object)","Corrected after review: Wenxian tongkao account is SN 1181 (see Schaefer 2023; master rows M01221/22)"]
+# uniform altitude rule (code/grades.py): the review verdicts F07 (E0113) and F08 (E0054) fail it -> weak
+for fid in ("F07","F08"):
+    f.loc[f["ID"]==fid,"Verdict"]="weak (plausible on review; fails the dark-sky altitude rule)"
 f.to_csv(TAB+"table_graded_outcomes.csv",index=False)
 ev=x.parse("Events"); ev["sc"]=ev["Strict classification"].fillna("NOT TESTED").str.split(" ").str[0]
+ev.loc[ev["Event ID"].isin(DOWN)&(ev["sc"]=="PLAUSIBLE"),"sc"]="WEAK"
 print(ev["sc"].value_counts())
+ev[["Event ID","First year (number)","sc"]].rename(columns={"sc":"grade"}).to_csv(TAB+"event_grades.csv",index=False)
 
 # Fig. 3: placebo (false-alarm) calibration, written by code/placebo_null.py
 ps=TAB+"placebo_summary.csv"
