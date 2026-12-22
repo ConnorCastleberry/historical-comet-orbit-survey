@@ -58,9 +58,9 @@ f=x.parse("Findings")[["ID","Event/date","Comet","Verdict","New or previously pu
 f.columns=["ID","Event / date","Comet","Verdict","Status"]
 m=f["ID"]=="F20"
 f.loc[m,["Comet","Verdict","Status"]]=["duplicate of SN 1181 (misfiled under Shaoxing 8)","reclassified (not a new object)","Corrected after review: Wenxian tongkao account is SN 1181 (see Schaefer 2023; master rows M01221/22)"]
-# uniform altitude rule (code/grades.py): the review verdicts F07 (E0113) and F08 (E0054) fail it -> weak
-for fid in ("F07","F08"):
-    f.loc[f["ID"]==fid,"Verdict"]="weak (plausible on review; fails the dark-sky altitude rule)"
+# uniform altitude rule (code/grades.py): F07 (E0113, AD 149) passes it over its fitted T range and keeps the
+# review verdict; F08 (E0054, 110 BC) is kept weak (Santai untested on the catalogued-date encoding)
+f.loc[f["ID"]=="F08","Verdict"]="weak (plausible on review; dark-sky altitude rule)"
 f.to_csv(TAB+"table_graded_outcomes.csv",index=False)
 ev=x.parse("Events"); ev["sc"]=ev["Strict classification"].fillna("NOT TESTED").str.split(" ").str[0]
 ev.loc[ev["Event ID"].isin(DOWN)&(ev["sc"]=="PLAUSIBLE"),"sc"]="WEAK"
