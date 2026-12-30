@@ -206,9 +206,13 @@ def main():
     # keeps their rows with the workbook grade, and the summary below counts them as WEAK, not PLAUSIBLE
     from grades import altitude_downgrades
     down = set(altitude_downgrades())
+    from grades import REVIEW_EXCEPTIONS
     for r in rows:
         if r["event"] in down:
             r["grade"] = "WEAK (altitude)"
+        if r["event"] in REVIEW_EXCEPTIONS and r["grade"].startswith(REVIEW_EXCEPTIONS[r["event"]][0]):
+            r["grade"] = REVIEW_EXCEPTIONS[r["event"]][1] + " (reviewed exception)"
+    orows = [o for o in orows if o["event"] not in REVIEW_EXCEPTIONS]
     tested = [r for r in rows if "base_n_ok" in r]
     for g in ("STRONG", "PLAUSIBLE"):
         s = [r for r in tested if r["grade"].startswith(g)]

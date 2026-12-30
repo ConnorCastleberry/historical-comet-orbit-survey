@@ -25,6 +25,6 @@ altitude_uniform_rule: "pass at T 1106-01-27.0 (C/1843 D1 (Great March comet)): 
 review_record: "leads/kreutz.md (summary table and evidence table, E1106); Table 3 no. 9 (Findings F09)"
 review_script: "data/strong_cases/review_sources/leads_code_kreutz_lead.py (E1106 observation set)"
 rule_grade: WEAK
-reviewed_grade: STRONG
-decision: "STRONG by review (rule grade WEAK)"
-reason: "One positional observation (Kui) plus five dated dusk-west sightings in eleven cultures; the rule requires three positional observations. The review graded the event strong as a Kreutz sungrazer because the six dusk constraints fix T to two weeks for any Kreutz orientation and the identification is established in the literature (Marsden 1967; Hasegawa and Nakano 2001; Sekanina 2025). The grade does not discriminate between Kreutz members, nor between Kreutz and non-Kreutz orbits beyond the period argument."
+reviewed_grade: PLAUSIBLE
+decision: "DOWNGRADED 2026-12-30: STRONG by the original review -> PLAUSIBLE (reviewed exception; rule grade WEAK)"
+reason: "One positional observation (Kui) plus five dated dusk-west sightings in eleven cultures; the rule requires three positional observations. The original review graded the event strong as a Kreutz sungrazer because the six dusk constraints fix T to two weeks for any Kreutz orientation and the association is established in the literature (Marsden 1967; Hasegawa and Nakano 2001; Sekanina 2025). Scanning the review encoding against every library comet (code/strong_rivals.py) found seven other comets fitting all six sightings, three of them outside the Kreutz group (C/1743 X1, C/1854 R1, C/1911 O1). The fit is therefore consistent with, but does not discriminate for, a Kreutz comet; the author downgraded the reviewed grade to PLAUSIBLE and reports it as an explicit exception to the rule grade (code/grades.py: REVIEW_EXCEPTIONS)."

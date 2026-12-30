@@ -1,24 +1,23 @@
-STRONG: 5 events, 5 testable with the uniform encoding; 2 reach >= 3 satisfied observations at baseline.
-    elong 10    : keep fit 5/5; keep >= 3 satisfied 2/2
-    elong 20    : keep fit 5/5; keep >= 3 satisfied 2/2
-    m < 3       : keep fit 3/5; keep >= 3 satisfied 1/2
-    m < 5       : keep fit 5/5; keep >= 3 satisfied 2/2
-    M1 - 0.5    : keep fit 5/5; keep >= 3 satisfied 2/2
-    M1 + 0.5    : keep fit 5/5; keep >= 3 satisfied 2/2
-    pos tol 1.5 : keep fit 5/5; keep >= 3 satisfied 2/2
-    pos tol 6   : keep fit 5/5; keep >= 3 satisfied 2/2
-PLAUSIBLE: 43 events, 35 testable with the uniform encoding; 8 reach >= 3 satisfied observations at baseline.
-    elong 10    : keep fit 35/35; keep >= 3 satisfied 8/8
-    elong 20    : keep fit 35/35; keep >= 3 satisfied 8/8
-    m < 3       : keep fit 26/35; keep >= 3 satisfied 4/8
-    m < 5       : keep fit 35/35; keep >= 3 satisfied 8/8
-    M1 - 0.5    : keep fit 35/35; keep >= 3 satisfied 8/8
-    M1 + 0.5    : keep fit 31/35; keep >= 3 satisfied 6/8
-    pos tol 1.5 : keep fit 34/35; keep >= 3 satisfied 8/8
-    pos tol 6   : keep fit 35/35; keep >= 3 satisfied 8/8
+STRONG: 4 events, 4 testable with the uniform encoding; 2 reach >= 3 satisfied observations at baseline.
+    elong 10    : keep fit 4/4; keep >= 3 satisfied 2/2
+    elong 20    : keep fit 4/4; keep >= 3 satisfied 2/2
+    m < 3       : keep fit 2/4; keep >= 3 satisfied 1/2
+    m < 5       : keep fit 4/4; keep >= 3 satisfied 2/2
+    M1 - 0.5    : keep fit 4/4; keep >= 3 satisfied 2/2
+    M1 + 0.5    : keep fit 4/4; keep >= 3 satisfied 2/2
+    pos tol 1.5 : keep fit 4/4; keep >= 3 satisfied 2/2
+    pos tol 6   : keep fit 4/4; keep >= 3 satisfied 2/2
+PLAUSIBLE: 44 events, 36 testable with the uniform encoding; 8 reach >= 3 satisfied observations at baseline.
+    elong 10    : keep fit 36/36; keep >= 3 satisfied 8/8
+    elong 20    : keep fit 36/36; keep >= 3 satisfied 8/8
+    m < 3       : keep fit 27/36; keep >= 3 satisfied 4/8
+    m < 5       : keep fit 36/36; keep >= 3 satisfied 8/8
+    M1 - 0.5    : keep fit 36/36; keep >= 3 satisfied 8/8
+    M1 + 0.5    : keep fit 32/36; keep >= 3 satisfied 6/8
+    pos tol 1.5 : keep fit 35/36; keep >= 3 satisfied 8/8
+    pos tol 6   : keep fit 36/36; keep >= 3 satisfied 8/8
 STRONG events, days of T satisfying the baseline count (window fraction = days / window):
   E0285 C/1743 X1 (Great comet, de C base 2/2 obs: baseline 2 (12.5 d, wf 3.2e-05), elong 10 2 (12.5 d, wf 3.2e-05), elong 20 2 (12.5 d, wf 3.2e-05), m < 3 2 (12.5 d, wf 3.2e-05), m < 5 2 (12.5 d, wf 3.2e-05), M1 - 0.5 2 (12.5 d, wf 3.2e-05), M1 + 0.5 2 (12.5 d, wf 3.2e-05), pos tol 1.5 2 (2.5 d, wf 6.4e-06), pos tol 6 2 (20.5 d, wf 5.3e-05)
-  E0431 C/1843 D1 (Great March comet base 1/1 obs: baseline 1 (23.0 d, wf 1.1e-04), elong 10 1 (23.0 d, wf 1.1e-04), elong 20 1 (23.0 d, wf 1.1e-04), m < 3 1 (19.5 d, wf 9.5e-05), m < 5 1 (23.0 d, wf 1.1e-04), M1 - 0.5 1 (23.0 d, wf 1.1e-04), M1 + 0.5 1 (22.5 d, wf 1.1e-04), pos tol 1.5 1 (20.0 d, wf 9.8e-05), pos tol 6 1 (29.0 d, wf 1.4e-04)
   E0535 C/1743 X1 (Great comet, de C base 1/1 obs: baseline 1 (46.0 d, wf 3.6e-04), elong 10 1 (46.0 d, wf 3.6e-04), elong 20 1 (46.0 d, wf 3.6e-04), m < 3 1 (33.0 d, wf 2.6e-04), m < 5 1 (62.0 d, wf 4.8e-04), M1 - 0.5 1 (53.5 d, wf 4.1e-04), M1 + 0.5 1 (39.0 d, wf 3.0e-04), pos tol 1.5 1 (44.5 d, wf 3.4e-04), pos tol 6 1 (48.5 d, wf 3.8e-04)
   E0575 C/1861 J1 (Great comet) base 5/10 obs: baseline 5 (8.5 d, wf 2.3e-03), elong 10 5 (8.5 d, wf 2.3e-03), elong 20 5 (8.5 d, wf 2.3e-03), m < 3 4 (0.0 d, wf 0.0e+00), m < 5 7 (14.0 d, wf 3.7e-03), M1 - 0.5 6 (13.0 d, wf 3.5e-03), M1 + 0.5 5 (4.0 d, wf 1.1e-03), pos tol 1.5 5 (7.0 d, wf 1.9e-03), pos tol 6 5 (11.5 d, wf 3.1e-03)
   E0638 1P/Halley base 3/6 obs: baseline 3 (8.0 d, wf 1.1e-02), elong 10 3 (8.0 d, wf 1.1e-02), elong 20 3 (8.0 d, wf 1.1e-02), m < 3 2 (0.0 d, wf 0.0e+00), m < 5 3 (8.0 d, wf 1.1e-02), M1 - 0.5 3 (8.0 d, wf 1.1e-02), M1 + 0.5 3 (6.5 d, wf 8.9e-03), pos tol 1.5 3 (1.0 d, wf 1.4e-03), pos tol 6 4 (17.0 d, wf 2.3e-02)
@@ -29,12 +28,6 @@ Orientation +-2.5 deg (STRONG events): satisfied count and shift of the best T
   E0285 om +2.5: 2/2 (base 2), dT +2.5 d, days ok 15.5 (base 12.5)
   E0285  w -2.5: 2/2 (base 2), dT -1.2 d, days ok 13.0 (base 12.5)
   E0285  w +2.5: 2/2 (base 2), dT +0.2 d, days ok 11.0 (base 12.5)
-  E0431  i -2.5: 1/1 (base 1), dT -0.2 d, days ok 23.5 (base 23.0)
-  E0431  i +2.5: 1/1 (base 1), dT -0.2 d, days ok 22.5 (base 23.0)
-  E0431 om -2.5: 1/1 (base 1), dT +0.0 d, days ok 24.0 (base 23.0)
-  E0431 om +2.5: 1/1 (base 1), dT -0.5 d, days ok 22.0 (base 23.0)
-  E0431  w -2.5: 1/1 (base 1), dT -0.5 d, days ok 22.0 (base 23.0)
-  E0431  w +2.5: 1/1 (base 1), dT +0.0 d, days ok 24.0 (base 23.0)
   E0535  i -2.5: 1/1 (base 1), dT -0.2 d, days ok 46.5 (base 46.0)
   E0535  i +2.5: 1/1 (base 1), dT +0.5 d, days ok 45.0 (base 46.0)
   E0535 om -2.5: 1/1 (base 1), dT +0.0 d, days ok 45.0 (base 46.0)

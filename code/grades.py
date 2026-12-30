@@ -26,6 +26,30 @@ ALT = os.path.join(ROOT, "data", "derived", "altitude_pre1500.csv")
 FULL_RANGE_PASS = {"E0113"}
 
 
+# Reviewed exceptions decided by the author after the review encodings were scanned against every
+# library comet (code/strong_rivals.py, data/strong_cases/rivals_review_encoding.csv), 2026-12-30:
+# E0431, the Great Comet of 1106.  The review had graded it STRONG as a Kreutz sungrazer, but it has
+# only one positional observation (rule grade WEAK), and seven other library comets fit all six
+# sightings of the review encoding, three of them outside the Kreutz group (C/1743 X1, C/1854 R1,
+# C/1911 O1).  The fit is consistent with a Kreutz comet but does not discriminate in its favour, so
+# the reviewed grade is PLAUSIBLE, reported as an explicit exception to the rule grade.
+REVIEW_EXCEPTIONS = {
+    "E0431": ("STRONG", "PLAUSIBLE", "1106: one positional observation; seven rival comets (three non-Kreutz) "
+                                     "fit all six sightings; consistent with, not discriminating for, Kreutz"),
+}
+
+
+def apply_review_exceptions(events, grades_):
+    """Return grades_ with the REVIEW_EXCEPTIONS applied: element k (grade of events[k]) is replaced
+    where the event is listed and the grade equals the 'from' grade."""
+    out = list(grades_)
+    for k, (e, g) in enumerate(zip(events, grades_)):
+        x = REVIEW_EXCEPTIONS.get(e)
+        if x and g == x[0]:
+            out[k] = x[1]
+    return out
+
+
 def altitude_downgrades(path=ALT):
     """Event IDs downgraded from PLAUSIBLE to WEAK by the altitude rule."""
     if not os.path.exists(path):

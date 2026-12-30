@@ -1,4 +1,5 @@
-"""Decision records for the five STRONG events (data/strong_cases/).
+"""Decision records for the STRONG events (data/strong_cases/): the four STRONG events and the 1106 event,
+downgraded to PLAUSIBLE as a reviewed exception (code/grades.py: REVIEW_EXCEPTIONS).
 
 Run from the repository root:  python3 code/build_strong_cases.py   (after altitude_pre1500.py)
 
@@ -80,12 +81,15 @@ CASES = [
         mech="match-1100-1199.csv E1106: C/1843 D1 n=1-3 and C/1882 R1-B 6/6 (KNOWN-CONFIRMED); C/1911 O1 and C/1939 H1 5/6",
         rival_subevents=[("match-1100-1199.csv", "E1106")],
         altitude="uniform check at T 1106-01-27 with C/1843 D1: pass, >= 10 deg on 5/6 dated sightings (8 deg on 02-09)",
-        decision="STRONG by review (rule grade WEAK)",
+        decision="DOWNGRADED 2026-12-30: STRONG by the original review -> PLAUSIBLE (reviewed exception; rule grade WEAK)",
         reason="One positional observation (Kui) plus five dated dusk-west sightings in eleven cultures; the rule requires "
-               "three positional observations. The review graded the event strong as a Kreutz sungrazer because the six "
-               "dusk constraints fix T to two weeks for any Kreutz orientation and the identification is established in "
-               "the literature (Marsden 1967; Hasegawa and Nakano 2001; Sekanina 2025). The grade does not discriminate "
-               "between Kreutz members, nor between Kreutz and non-Kreutz orbits beyond the period argument.",
+               "three positional observations. The original review graded the event strong as a Kreutz sungrazer because "
+               "the six dusk constraints fix T to two weeks for any Kreutz orientation and the association is established "
+               "in the literature (Marsden 1967; Hasegawa and Nakano 2001; Sekanina 2025). Scanning the review encoding "
+               "against every library comet (code/strong_rivals.py) found seven other comets fitting all six sightings, "
+               "three of them outside the Kreutz group (C/1743 X1, C/1854 R1, C/1911 O1). The fit is therefore consistent "
+               "with, but does not discriminate for, a Kreutz comet; the author downgraded the reviewed grade to PLAUSIBLE "
+               "and reports it as an explicit exception to the rule grade (code/grades.py: REVIEW_EXCEPTIONS).",
     ),
     dict(
         event="E0535", year=1402, title="Great Comet of 1402 (C/1402 D1) = C/1743 X1 (de Cheseaux), return n = 1",
@@ -198,7 +202,9 @@ def main():
         for r in csv.DictReader(f):
             records.setdefault(r["Event ID"], []).append(r)
     index = ["# STRONG events: decision records", "",
-             "One folder per STRONG event (Table 2 of the paper). `case.yaml` holds the observations as encoded by the "
+             "One folder per event graded STRONG by the rule or by the original reviews (Table 2 of the paper). The 1106 "
+             "event (E0431) was downgraded to PLAUSIBLE on 2026-12-30 as a reviewed exception (see its folder); four "
+             "events are STRONG. `case.yaml` holds the observations as encoded by the "
              "fit that gives the grade, the tolerances, the fitted T interval, the rival orbits tested, the altitude result, "
              "the rule grade (mechanical rule alone) and the reviewed (published) grade, and the review decision with its "
              "reason. `rivals.csv` lists every comet tested by the era run for the event. Copies of the review scripts, their "

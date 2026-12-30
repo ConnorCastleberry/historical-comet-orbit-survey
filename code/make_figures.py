@@ -14,6 +14,10 @@ d.loc[d["Master ID"]=="M01166","sc"]="REJECTED"
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from grades import altitude_downgrades
 DOWN=altitude_downgrades(); md=d["Event ID"].isin(DOWN)&(d["sc"]=="PLAUSIBLE")
 print("altitude rule: events",DOWN,"records PLAUSIBLE -> WEAK:",int(md.sum())); d.loc[md,"sc"]="WEAK"
+# reviewed exceptions (code/grades.py: REVIEW_EXCEPTIONS): 1106 (E0431) STRONG -> PLAUSIBLE
+from grades import apply_review_exceptions, REVIEW_EXCEPTIONS
+d["sc"]=apply_review_exceptions(d["Event ID"].tolist(),d["sc"].tolist())
+print("review exceptions:",REVIEW_EXCEPTIONS)
 order=["STRONG","PLAUSIBLE","WEAK","NO FIT","REJECTED","NOT TESTED"]
 bins=[-2000,-100,300,700,1000,1200,1400,1600,1900]
 labs=["before 100 BC","100 BC-AD 300","300-700","700-1000","1000-1200","1200-1400","1400-1600","after 1600"]
@@ -34,22 +38,31 @@ def pr(s):
     if "/" in s: a,b=s.split("/"); return float(a),float(b)
     return np.nan,np.nan
 ca[["ok","tot"]]=ca["Obs ok / total"].apply(lambda s: pd.Series(pr(s)))
-# One observation set per event and one count per physical comet (revision 7):
-# * an event matched under several encodings (sub-events of an era run, or a re-dated encoding in
-#   match-fixdates.csv) is counted once: the re-dated encoding if there is one (its dates supersede
-#   the original ones), otherwise the encoding(s) with the largest number of observations;
-# * the count is the number of distinct physical comets fitting completely: several returns of one
-#   comet, its "[historic]" orbit and the fragments of one split comet (C/1882 R1-A..D, C/1965 S1-A/B)
+# One observation set per event and one count per physical comet (revisions 7-8):
+# * every event is counted once, with ONE encoding (one match sub-event): an event matched under several
+#   encodings (sub-events of an era run, or a re-dated encoding in match-fixdates.csv) uses the re-dated
+#   encoding if there is one (its dates supersede the original ones), otherwise the encoding with the most
+#   observations; remaining ties go to the encoding covering the most records, then to the first in
+#   (match file, match event id) order.  Fits are never pooled across encodings;
+# * the count is the number of distinct physical comets fitting that encoding completely: several returns of
+#   one comet, its "[historic]" orbit and the fragments of one split comet (C/1882 R1-A..D, C/1965 S1-A/B)
 #   count once.  Events without any complete fit are not in the table (as before).
 EV="Event ID (master)"
 ca["fd"]=ca["Matches file"].eq("match-fixdates.csv")
 ca["phys"]=(ca["Candidate comet"].astype(str).str.split(" (",regex=False).str[0].str.split(" [",regex=False).str[0]
             .str.strip().str.replace(r"-[A-Z]$","",regex=True))
-c2=ca[~ca.groupby(EV)["fd"].transform("any")|ca.fd]
-sel=c2[c2.tot==c2.groupby(EV)["tot"].transform("max")].copy()
+ca["sub"]=ca["Matches file"].astype(str)+" "+ca["Match event id"].astype(str)
+ca["nrec"]=ca["Record ids"].astype(str).str.split(",").apply(len)
+enc=(ca.groupby([EV,"sub"]).agg(fd=("fd","first"),tot=("tot","max"),nrec=("nrec","max")).reset_index()
+     .sort_values([EV,"fd","tot","nrec","sub"],ascending=[True,False,False,False,True]))
+chosen=enc.drop_duplicates(EV)
+ties=enc.merge(chosen[[EV,"fd","tot"]],on=[EV,"fd","tot"]).groupby(EV)["sub"].nunique()
+print("events with several encodings:",int((enc.groupby(EV).size()>1).sum()),"; with a tie at the chosen size:",int((ties>1).sum()))
+sel=ca.merge(chosen[[EV,"sub"]],on=[EV,"sub"])
 full=sel[(sel.ok>=sel.tot)&(sel.tot>0)]
 k=full.groupby([EV,"tot"])["phys"].nunique().reset_index(name="k")
 assert not k[EV].duplicated().any()
+chosen.to_csv(TAB+"table_lookelsewhere_encodings.csv",index=False)
 k_rows=full.groupby([EV,"tot"]).size().reset_index(name="k")   # previous definition (rows), for comparison
 rows=[]
 for n in [1,2,3,4,5]:
@@ -61,7 +74,7 @@ s1=sel[(sel.tot==1)&(sel.ok==1)]
 pe=s1.groupby("phys")[EV].nunique().sort_values(ascending=False)
 pe.head(15).to_csv(TAB+"table_promiscuous_comets.csv")
 print("single-position fit rows",len(s1),"events",s1[EV].nunique(),"comet-event pairs",len(s1.drop_duplicates([EV,"phys"])))
-print(pe.head(5)); print("window fraction of single-position fit rows: median",s1["Window fraction"].median(),"p90",s1["Window fraction"].quantile(0.9))
+print(pe.head(5)); print("window fraction of single-position fit rows: median %.3g p90 %.3g" % (s1["Window fraction"].median(), s1["Window fraction"].quantile(0.9)))
 fig,axs=plt.subplots(3,1,figsize=(6,5),sharex=True)
 kmax=int(k.k.max())
 for ax,(n,c) in zip(axs,[(1,"#b2182b"),(2,"#ef8a62"),(3,"#2166ac")]):
@@ -82,6 +95,7 @@ f.loc[m,["Comet","Verdict","Status"]]=["duplicate of SN 1181 (misfiled under Sha
 f.loc[f["ID"]=="F08","Verdict"]="weak (plausible on review; dark-sky altitude rule)"
 ev=x.parse("Events"); ev["sc"]=ev["Strict classification"].fillna("NOT TESTED").str.split(" ").str[0].replace({"NO":"NO FIT","NOT":"NOT TESTED"})
 ev.loc[ev["Event ID"].isin(DOWN)&(ev["sc"]=="PLAUSIBLE"),"sc"]="WEAK"
+ev["sc"]=apply_review_exceptions(ev["Event ID"].tolist(),ev["sc"].tolist())
 print(ev["sc"].value_counts())
 # rule grade (mechanical rule of Section 4 + altitude rule, no review verdicts) next to the published (reviewed) grade
 from grades import rule_grades

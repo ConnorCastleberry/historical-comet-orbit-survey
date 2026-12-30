@@ -7,7 +7,7 @@ F05,1032 Jul / 1034 Sep,"C/1743 X1 (de Cheseaux), return n=2",plausible (1032 an
 F06,336 Feb,"C/1743 X1 (de Cheseaux), return n=4",weak-to-plausible,Listed by Meyer & Kronk 2025.,"E0112, E0181",NOT TESTED; WEAK,WEAK
 F07,149 Sep-Oct,"C/1807 R1 (Great Comet of 1807), return n=1",plausible,NEW (no published previous apparition found).,E0113,WEAK,PLAUSIBLE
 F08,-109 (110 BC) summer-autumn,"C/1858 L1 (Donati), return n=1",weak (plausible on review; dark-sky altitude rule),NEW (no published previous apparition found).,E0054,WEAK,WEAK
-F09,"1106 Feb-Mar (X/1106 C1, Great Comet of 1106)",Kreutz sungrazer (parent of C/1843 D1 per Sekanina 2025),strong (as a Kreutz member); plausible as the C/1843 D1 parent,"Published: Marsden 1967 (Kreutz parent ~1106); Sekanina 2025 arXiv:2505.14662 (1106 -> C/1843 D1, T 1106-02-02).",E0431,WEAK,STRONG
+F09,"1106 Feb-Mar (X/1106 C1, Great Comet of 1106)",Kreutz sungrazer (parent of C/1843 D1 per Sekanina 2025),strong (as a Kreutz member); plausible as the C/1843 D1 parent,"Published: Marsden 1967 (Kreutz parent ~1106); Sekanina 2025 arXiv:2505.14662 (1106 -> C/1843 D1, T 1106-02-02).",E0431,WEAK,PLAUSIBLE
 F10,1138 Sep (Song comet),Kreutz: previous perihelion of C/1882 R1 parent,plausible,"Published: Sekanina 2025 (T 1138-08-01, P 754 yr).",E0446,WEAK,PLAUSIBLE
 F11,~1118 (Ikeya-Seki previous return),C/1965 S1-A (Ikeya-Seki),plausible (via 1106 or 1138),Published: Sekanina & Kracht 2022 arXiv:2206.10827 (~1140).,E0446,WEAK,PLAUSIBLE
 F12,-372/-371 winter (Aristotle's comet),Kreutz progenitor,plausible (non-specific),Published: classical candidate (e.g. Sekanina & Chodas 2007).,"E0016, E0017",WEAK,WEAK
@@ -19,7 +19,7 @@ F17,1273-04-09 (Yuan guest star),153P/Ikeya-Zhang,rejected,-,E0484,WEAK,PLAUSIBL
 F18,1661-12-13 .. 1662-01-01 (Korean moving 'guest star' in 女/虛),uncatalogued comet (no orbit),"plausible (probably a real, previously uncatalogued comet)","NEW as far as we found (Kronk/literature file list only C/1661 C1 for 1661; Pankenier, Xu & Jiang 2008 not checked).",E0658,NOT TESTED,PLAUSIBLE
 F19,1673-03-10 (Qing 'strange star' in 婁) / 1672,C/1672 E1 (Hevelius) with a compound date error,weak-to-plausible,NEW suggestion (no published link found).,E0662,WEAK,WEAK
 F20,"1138-07-23 .. 1139-01-24 (guest star out of 奎 to 傳舍, 185 days)",duplicate of SN 1181 (misfiled under Shaoxing 8),reclassified (not a new object),Corrected after review: Wenxian tongkao account is SN 1181 (see Schaefer 2023; master rows M01221/22),E0446,WEAK,PLAUSIBLE
-F21,Song huiyao '1123' and '1111' comets,comet of 1106 / comet of 1056 (misfiled),rejected (as separate comets),Data correction found in this project (SHY mis-era filings).,"E0408, E0431",WEAK,WEAK; STRONG
+F21,Song huiyao '1123' and '1111' comets,comet of 1106 / comet of 1056 (misfiled),rejected (as separate comets),Data correction found in this project (SHY mis-era filings).,"E0408, E0431",WEAK,WEAK; PLAUSIBLE
 F22,'1600' Korean guest star in 尾,SN 1604 (Kepler's supernova),rejected (as a comet / new object),Data correction (KASI itself flags it).,E0637,NOT TESTED,NOT TESTED
 F23,1108 (Syriac 1 June; Ibn 'Idhari; Ibn al-Athir s.a. 501),uncatalogued comet?,plausible (speculative),Not found in the catalogues we could reach.,E0434,WEAK,WEAK
 F24,1474 Aug-Sep (Ibn Iyas),uncatalogued comet?,weak-to-plausible (single witness),Not found in the catalogues we could reach.,E0567,WEAK,WEAK

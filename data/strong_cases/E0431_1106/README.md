@@ -1,8 +1,8 @@
 # E0431: Great Comet of 1106 (X/1106 C1) as a Kreutz sungrazer
 
-**Rule grade:** WEAK. **Reviewed (published) grade:** STRONG. **Decision:** STRONG by review (rule grade WEAK).
+**Rule grade:** WEAK. **Reviewed (published) grade:** PLAUSIBLE. **Decision:** DOWNGRADED 2026-12-30: STRONG by the original review -> PLAUSIBLE (reviewed exception; rule grade WEAK).
 
-**Reason.** One positional observation (Kui) plus five dated dusk-west sightings in eleven cultures; the rule requires three positional observations. The review graded the event strong as a Kreutz sungrazer because the six dusk constraints fix T to two weeks for any Kreutz orientation and the identification is established in the literature (Marsden 1967; Hasegawa and Nakano 2001; Sekanina 2025). The grade does not discriminate between Kreutz members, nor between Kreutz and non-Kreutz orbits beyond the period argument.
+**Reason.** One positional observation (Kui) plus five dated dusk-west sightings in eleven cultures; the rule requires three positional observations. The original review graded the event strong as a Kreutz sungrazer because the six dusk constraints fix T to two weeks for any Kreutz orientation and the association is established in the literature (Marsden 1967; Hasegawa and Nakano 2001; Sekanina 2025). Scanning the review encoding against every library comet (code/strong_rivals.py) found seven other comets fitting all six sightings, three of them outside the Kreutz group (C/1743 X1, C/1854 R1, C/1911 O1). The fit is therefore consistent with, but does not discriminate for, a Kreutz comet; the author downgraded the reviewed grade to PLAUSIBLE and reports it as an explicit exception to the rule grade (code/grades.py: REVIEW_EXCEPTIONS).
 
 **Records (17).** M01081, M01082, M01083, M01084, M01085, M01086, M01087, M01088, M01089, M01090, M01091, M01092, M01093, M01094, M01095, M01096, M01098
 
