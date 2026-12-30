@@ -215,8 +215,13 @@ _region_cache = {}
 
 
 def region(pos, jd):
-    """('mansion', lo, hi) RA interval of date or ('asterism', ra, dec, radius) at jd (cached per century)."""
-    key = (pos, int(jd // 36525))
+    """('mansion', lo, hi) RA interval of date or ('asterism', ra, dec, radius) at jd.
+
+    The region is computed at the epoch of the observation itself and cached by
+    (position, epoch rounded to 0.01 d).  (An earlier version cached it per
+    century at the first epoch requested, which made the result depend on the
+    order of evaluation by up to 1.7 deg of precession.)"""
+    key = (pos, round(float(jd), 2))
     r = _region_cache.get(key)
     if r is None:
         kind, name = pos

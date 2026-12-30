@@ -48,7 +48,7 @@ REVIEW = {
     "F01": ("C/1743 X1 (Great comet, de Cheseaux)", 1, "1402-03-22.5"),
     "F02": ("C/1743 X1 (Great comet, de Cheseaux)", 3, "0676-11-05.0"),
     "F03": ("C/1861 J1 (Great comet)", 1, "1500-04-22.0"),
-    "F04": ("C/1861 J1 (Great comet)", 1, "1110-05-16.0"),     # Tebbutt orientation of n=1, T forced (review)
+    "F04": ("C/1861 J1 (Great comet)", 2, "1110-05-16.0"),     # return n = 2 (Table 3); N-body elements of n = 2, T of the review
     "F05": ("C/1743 X1 (Great comet, de Cheseaux)", 2, None),   # T per event, below
     "F07": ("C/1807 R1 (Great comet)", 1, "0149-09-23.0"),
     "F08": ("C/1858 L1 (Donati)", 1, "-109-07-28.0"),

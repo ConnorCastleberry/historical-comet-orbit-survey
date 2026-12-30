@@ -1,0 +1,23 @@
+placebo_null.py: 85 events with >=3 positional observations, 232 single-observation events; position tolerance 3.0 deg; candidate orbits: modern; N1 = N3 = 1000 position-randomised/track-rotated trials and N2 = 16 date-shifted trials per event; run time 335 s.
+Per-event chance rate (Wilson 1-sigma interval), pooled over events in each class:
+  n_obs 3       events  36 | real: PLAUS-level 7, STRONG-level 7, STRONG-rule 4
+      N1 random positions: P(PLAUS) 0.004 [0.003,0.004]  P(STRONG-level) 0.0036 [0.0033,0.0039]  P(STRONG-rule) 0.0026 [0.0024,0.0029]  expected chance events: PLAUS 0.1, STRONG-level 0.13, STRONG-rule 0.10
+      N3 track rotated  : P(PLAUS) 0.053 [0.052,0.055]  P(STRONG-level) 0.0533 [0.0521,0.0545]  P(STRONG-rule) 0.0369 [0.0359,0.0379]  expected chance events: PLAUS 1.9, STRONG-level 1.92, STRONG-rule 1.33
+      N2 date-shifted  : P(PLAUS) 0.214 [0.197,0.231]  P(STRONG-level) 0.2135 [0.1970,0.2311]  P(STRONG-rule) 0.1302 [0.1168,0.1449]  expected chance events: PLAUS 7.7, STRONG-level 7.69, STRONG-rule 4.69
+  n_obs 4-5     events  25 | real: PLAUS-level 10, STRONG-level 9, STRONG-rule 4
+      N1 random positions: P(PLAUS) 0.013 [0.012,0.014]  P(STRONG-level) 0.0128 [0.0121,0.0135]  P(STRONG-rule) 0.0000 [0.0000,0.0001]  expected chance events: PLAUS 0.3, STRONG-level 0.32, STRONG-rule 0.00
+      N3 track rotated  : P(PLAUS) 0.145 [0.143,0.147]  P(STRONG-level) 0.1438 [0.1416,0.1461]  P(STRONG-rule) 0.0295 [0.0285,0.0306]  expected chance events: PLAUS 3.6, STRONG-level 3.60, STRONG-rule 0.74
+      N2 date-shifted  : P(PLAUS) 0.380 [0.356,0.405]  P(STRONG-level) 0.3800 [0.3561,0.4045]  P(STRONG-rule) 0.1550 [0.1378,0.1740]  expected chance events: PLAUS 9.5, STRONG-level 9.50, STRONG-rule 3.88
+  n_obs 6-10    events  24 | real: PLAUS-level 1, STRONG-level 1, STRONG-rule 0
+      N1 random positions: P(PLAUS) 0.001 [0.000,0.001]  P(STRONG-level) 0.0005 [0.0004,0.0007]  P(STRONG-rule) 0.0000 [0.0000,0.0000]  expected chance events: PLAUS 0.0, STRONG-level 0.01, STRONG-rule 0.00
+      N3 track rotated  : P(PLAUS) 0.035 [0.034,0.036]  P(STRONG-level) 0.0283 [0.0272,0.0293]  P(STRONG-rule) 0.0000 [0.0000,0.0000]  expected chance events: PLAUS 0.8, STRONG-level 0.68, STRONG-rule 0.00
+      N2 date-shifted  : P(PLAUS) 0.042 [0.033,0.053]  P(STRONG-level) 0.0417 [0.0326,0.0531]  P(STRONG-rule) 0.0000 [0.0000,0.0026]  expected chance events: PLAUS 1.0, STRONG-level 1.00, STRONG-rule 0.00
+  n_obs all >=3 events  85 | real: PLAUS-level 18, STRONG-level 17, STRONG-rule 8
+      N1 random positions: P(PLAUS) 0.005 [0.005,0.006]  P(STRONG-level) 0.0054 [0.0052,0.0057]  P(STRONG-rule) 0.0011 [0.0010,0.0013]  expected chance events: PLAUS 0.5, STRONG-level 0.46, STRONG-rule 0.10
+      N3 track rotated  : P(PLAUS) 0.075 [0.074,0.076]  P(STRONG-level) 0.0729 [0.0720,0.0738]  P(STRONG-rule) 0.0243 [0.0238,0.0249]  expected chance events: PLAUS 6.4, STRONG-level 6.19, STRONG-rule 2.07
+      N2 date-shifted  : P(PLAUS) 0.214 [0.203,0.225]  P(STRONG-level) 0.2140 [0.2031,0.2253]  P(STRONG-rule) 0.1007 [0.0929,0.1092]  expected chance events: PLAUS 18.2, STRONG-level 18.19, STRONG-rule 8.56
+Single-observation events: mean 2.9 of 42.2 candidate comets fit (median 1); pass fraction f1 = 0.065.
+Binomial/Poisson estimate (independent observations, per-comet pass probability f1, >= max(3, min_ok) satisfied, Poisson over candidates): expected chance PLAUSIBLE-level events among the 85 = 1.7
+    n_obs 3: mean binomial P(chance PLAUS) = 0.011
+    n_obs 4-5: mean binomial P(chance PLAUS) = 0.051
+    n_obs 6-10: mean binomial P(chance PLAUS) = 0.002

@@ -1,0 +1,29 @@
+event: E0535
+year: 1402
+title: "Great Comet of 1402 (C/1402 D1) = C/1743 X1 (de Cheseaux), return n = 1"
+records: "M01473, M01474, M01475, M01476, M01477, M01478, M01479, M01480, M01481, M01482"
+n_records: 10
+attributed_comet: "C/1743 X1 (Great comet, de Cheseaux)"
+return_n: 1
+orientation: "N-body osculating elements of return n = 1 (predicted_returns_historic.csv); M1 0.5"
+T_window: "3-sigma window 1231-09-06 .. 1585-04-09 (354 yr)"
+observations_as_encoded:
+  - {date: "1402-01-17", site: "Kyoto 35.0N 135.8E", constraint: "dusk, west", date_tolerance_days: 0, limits: "m < 4.5", record: "korea-japan-192: Kyoto, evening, west"}
+  - {date: "1402-02-20", site: "Seoul 37.6N 127.0E", constraint: "mansion Kui (奎) +- 10 deg", date_tolerance_days: 0, limits: "m < 4", record: "korea-japan-193: east of Kui, rays to the east"}
+  - {date: "1402-03-08", site: "Cairo 30.05N 31.25E", constraint: "daylight sighting (brightness only)", date_tolerance_days: 4, limits: "m < -2.5", record: "arabic-026: early Sha'ban, seen in daylight"}
+  - {date: "1402-03-10", site: "Moscow 55.75N 37.6E", constraint: "dusk, west", date_tolerance_days: 6, limits: "m < 3", record: "rus-slavic-026: March, evening, about 12 d"}
+  - {date: "1402-03-15", site: "Seoul", constraint: "date only (still seen)", date_tolerance_days: 0, limits: "m < 4", record: "korea-japan-194/195: still seen to 03-19"}
+tolerances_common: "elongation >= 15 deg (match.py default); mansion +-3 deg unless stated; asterism radius + slop as stated; dusk/dawn at nautical twilight (Sun -12 deg)"
+independent_positional_observations: 1
+fitted_T: "5/5 satisfied; T 1402-03-20.0 .. 03-25.0 (best 03-22.5) and a secondary interval 03-10 .. 03-11; 7 d of 354 yr, window fraction 5.4e-5"
+mechanical_match: "match-1400-1499.csv E1402 (3 hand-encoded observations) and match-fixdates.csv FD-1402: no comet fits all observations except C/1911 O1 3/3 in FD-1402 (window fraction 1e-4 to 2e-4); C/1743 X1 was not in the candidate list of these runs"
+rivals_tested: "19 match-file rows, see rivals.csv"
+rivals_review_encoding: "review encoding scanned against every library comet (code/strong_rivals.py): other comets fitting all 5 observations: none; fitting the minimum 5 only: none"
+altitude_review: "review: 56, 26, 10, 12 deg on the first four sightings and 3 deg on the last (fading into twilight); uniform check at T 1402-03-22.5: pass, >= 10 deg on 5/6 dated sightings"
+altitude_uniform_rule: "pass at T 1402-03-22.5 (C/1743 X1 (Great comet, de Cheseaux)): dark altitude >= 10 deg on 5/6 dated sightings; per sighting [1402-01-17:56 1402-02-15:43 1402-02-20*:26 1402-03-08:12 1402-03-15:19 1402-03-19:-4]"
+review_record: "orbits/historic_leads.md (section 3, C/1743 X1 n=1); Table 3 no. 1 (Findings F01)"
+review_script: "data/strong_cases/review_sources/orbits_code_historic_events.py (de_cheseaux_1402); output data/strong_cases/review_sources/orbits_historic_events.out"
+rule_grade: WEAK
+reviewed_grade: STRONG
+decision: "STRONG by review (rule grade WEAK)"
+reason: "One positional observation (Kui) and four dated directional, daylight or date-only sightings; the rule requires three positional observations. The review tested de Cheseaux's comet record by record (the era run had not included it), found all five sightings satisfied in a 7-d interval of a 354-yr window at z = 0.06 from the N-body prediction, and an independent agreement with the literature T (Meyer and Kronk 2025, T 1402 Mar 25). The attribution therefore replaces the mechanical match (C/1911 O1)."

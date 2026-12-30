@@ -1,0 +1,8 @@
+match_file,match_event,comet,return_n,T_best,T_range_fit,n_obs_ok,n_obs_total,window_fraction,peak_mag,classification
+match-1100-1199.csv,E1106,C/1843 D1 (Great March comet),3,+1106-01-27.00,+1106-01-20..+1106-02-02,6,6,3e-05,-0.4,KNOWN-CONFIRMED
+match-1100-1199.csv,E1106,C/1843 D1 (Great March comet),2,+1106-01-27.00,+1106-01-20..+1106-02-02,6,6,5e-05,-0.4,KNOWN-CONFIRMED
+match-1100-1199.csv,E1106,C/1843 D1 (Great March comet),1,+1106-01-27.00,+1106-01-20..+1106-02-02,6,6,0.0001,-0.4,KNOWN-CONFIRMED
+match-1100-1199.csv,E1106,C/1882 R1-B (Great September comet),1,+1106-01-27.50,+1106-01-21..+1106-02-03,6,6,0.00035,-3.6,KNOWN-CONFIRMED
+match-1100-1199.csv,E1106,C/1911 O1 (Brooks),3,+1106-02-01.25,+1106-01-29..+1106-02-12,5,6,2e-05,2.4,NEW-CANDIDATE
+match-1100-1199.csv,E1106,C/1911 O1 (Brooks),2,+1106-02-01.00,+1106-01-29..+1106-02-12,5,6,3e-05,2.4,NEW-CANDIDATE
+match-1100-1199.csv,E1106,C/1939 H1 (Jurlof-Achmarof-Hassel),3,+1106-01-14.25,+1106-01-14..+1106-01-15,5,6,0.0,2.5,NEW-CANDIDATE

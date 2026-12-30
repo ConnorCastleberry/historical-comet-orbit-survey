@@ -1,0 +1,30 @@
+event,comet,return_n,T_best,n_ok,n_obs,min_ok,window_fraction,attributed
+E0285 676 (C/1743 X1 n=3),"C/1743 X1 (Great comet, de Cheseaux) [historic]",3,+0676-11-05.90,5,5,5,5.12e-06,1
+E0285 676 (C/1743 X1 n=3),"C/1743 X1 (Great comet, de Cheseaux) [historic]",4,+0676-11-05.90,5,5,5,3.61e-06,1
+E0285 676 (C/1743 X1 n=3),"C/1743 X1 (Great comet, de Cheseaux) [historic]",5,+0676-11-05.90,5,5,5,2.69e-06,1
+E0285 676 (C/1743 X1 n=3),"C/1743 X1 (Great comet, de Cheseaux) [historic]",6,+0676-11-05.40,5,5,5,2.05e-06,1
+E0431 1106 (Kreutz),C/1843 D1 (Great March comet),1,+1106-01-26.93,6,6,5,1.17e-04,1
+E0431 1106 (Kreutz),C/1843 D1 (Great March comet),2,+1106-01-26.93,6,6,5,5.63e-05,1
+E0431 1106 (Kreutz),C/1843 D1 (Great March comet),3,+1106-01-27.18,6,6,5,3.66e-05,1
+E0431 1106 (Kreutz),C/1846 J1 (Brorsen),1,+1106-01-22.43,5,6,5,6.85e-05,0
+E0431 1106 (Kreutz),C/1846 J1 (Brorsen),2,+1106-01-22.43,5,6,5,3.23e-05,0
+E0431 1106 (Kreutz),C/1846 J1 (Brorsen),3,+1106-01-22.43,5,6,5,2.23e-05,0
+E0431 1106 (Kreutz),C/1855 L1 (Donati),2,+1105-12-26.93,5,6,5,8.50e-06,0
+E0431 1106 (Kreutz),C/1855 L1 (Donati),3,+1105-12-26.93,5,6,5,5.43e-06,0
+E0431 1106 (Kreutz),C/1882 R1-B (Great September comet),1,+1106-01-27.43,6,6,5,3.49e-04,0
+E0431 1106 (Kreutz),C/1911 O1 (Brooks),2,+1106-01-31.93,6,6,5,3.68e-05,0
+E0431 1106 (Kreutz),C/1911 O1 (Brooks),3,+1106-02-01.18,6,6,5,2.59e-05,0
+E0431 1106 (Kreutz),C/1939 H1 (Jurlof-Achmarof-Hassel),1,+1106-01-11.68,5,6,5,2.06e-05,0
+E0431 1106 (Kreutz),C/1939 H1 (Jurlof-Achmarof-Hassel),2,+1106-01-11.68,5,6,5,1.00e-05,0
+E0431 1106 (Kreutz),C/1939 H1 (Jurlof-Achmarof-Hassel),3,+1106-01-11.68,5,6,5,6.49e-06,0
+E0431 1106 (Kreutz),C/1941 B1 (Friend-Reese-Honda),3,+1106-02-05.43,5,6,5,2.80e-04,0
+E0431 1106 (Kreutz),C/1963 R1 (Pereyra),1,+1106-01-27.18,6,6,5,3.14e-04,0
+E0431 1106 (Kreutz),C/1965 S1-A (Ikeya-Seki),1,+1106-01-27.43,6,6,5,4.03e-04,0
+E0431 1106 (Kreutz),C/1970 K1 (White-Ortiz-Bolelli),1,+1106-01-27.68,6,6,5,1.04e-05,0
+E0431 1106 (Kreutz),C/1976 D1 (Bradfield),1,+1106-02-28.68,5,6,5,1.81e-04,0
+E0431 1106 (Kreutz),C/1854 R1 (Klinkerfues) [historic],1,+1106-02-01.18,6,6,5,9.96e-05,0
+E0431 1106 (Kreutz),"C/1743 X1 (Great comet, de Cheseaux) [historic]",2,+1106-04-08.18,6,6,5,3.57e-04,0
+E0431 1106 (Kreutz),"C/1743 X1 (Great comet, de Cheseaux) [historic]",3,+1106-04-08.18,6,6,5,2.25e-04,0
+E0535 1402 (C/1743 X1 n=1),"C/1743 X1 (Great comet, de Cheseaux) [historic]",1,+1402-03-22.68,5,5,5,4.65e-05,1
+E0535 1402 (C/1743 X1 n=1),"C/1743 X1 (Great comet, de Cheseaux) [historic]",2,+1402-03-22.68,5,5,5,2.43e-05,1
+E0575 1500 (C/1861 J1 n=1),C/1861 J1 (Great comet),1,+1500-04-20.61,4,4,4,1.61e-03,1

@@ -15,7 +15,7 @@ E0237,PLAUSIBLE,530.6589,1P/Halley,0530-09-25.75,match-500-699.csv E500-04,N-bod
 E0238,PLAUSIBLE,531.5,1P/Halley,0530-09-25.75,match-500-699.csv E500-04,,0,,,,,,,,,,,,,,,,,,,,,not testable (no orbit or no dated positional record)
 E0264,PLAUSIBLE,607.1301,1P/Halley,0607-04-19.00,match-500-699.csv E500-24,N-body passage 607-05-11,5,0,0,0,0,0,1,1,0,0,1,0.0,0.0,0.0,0.0,10.0,5.0,0.0,0.0,4.0,730.0,
 E0271,PLAUSIBLE,626.2041,C/1939 H1 (Jurlof-Achmarof-Hassel),0626-03-14.25,match-500-699.csv E500-32,predicted_returns n=3,3,2,2,2,2,1,2,2,1,2,2,3.0,3.0,3.0,0.0,3.5,3.5,0.0,1.0,4.0,924263.0,
-E0285,STRONG,676.6243,"C/1743 X1 (Great comet, de Cheseaux)",0676-11-05.0,review F02,predicted_returns n=3,2,2,2,2,2,2,2,2,2,2,2,12.0,12.0,12.0,12.0,12.0,12.0,12.0,2.0,20.0,390423.0,
+E0285,STRONG,676.6243,"C/1743 X1 (Great comet, de Cheseaux)",0676-11-05.0,review F02,predicted_returns n=3,2,2,2,2,2,2,2,2,2,2,2,12.5,12.5,12.5,12.5,12.5,12.5,12.5,2.5,20.5,390423.0,
 E0286,PLAUSIBLE,677.6562,"C/1743 X1 (Great comet, de Cheseaux)",0676-10-15.00,match-500-699.csv E500-45,,0,,,,,,,,,,,,,,,,,,,,,not testable (no orbit or no dated positional record)
 E0303,PLAUSIBLE,760.373,1P/Halley,0760-05-20.81,match-700-899.csv E760,N-body passage 760-05-24,1,1,1,1,1,1,1,1,1,1,1,23.5,23.5,23.5,14.0,32.0,27.5,19.0,22.5,25.0,730.0,
 E0305,PLAUSIBLE,765.3712,1P/Halley,0760-05-20.81,match-700-899.csv E760,,0,,,,,,,,,,,,,,,,,,,,,not testable (no orbit or no dated positional record)
@@ -27,11 +27,11 @@ E0396,PLAUSIBLE,1034.7192,"C/1743 X1 (Great comet, de Cheseaux)",1034-10-13.0,re
 E0400,PLAUSIBLE,1041.6616,C/1843 D1 (Great March comet),1041-09-21.12,match-1000-1099.csv E1000-20,predicted_returns n=3,1,1,1,1,1,1,1,1,1,1,1,17.0,17.0,17.0,6.5,24.0,20.5,11.0,12.5,22.5,601243.0,
 E0412,PLAUSIBLE,1065.5,1P/Halley,1066-03-22.87,match-1000-1099.csv E1000-32,,0,,,,,,,,,,,,,,,,,,,,,not testable (no orbit or no dated positional record)
 E0414,PLAUSIBLE,1066.5,1P/Halley,1066-03-22.87,match-1000-1099.csv E1000-32,N-body passage 1066-04-12,3,3,3,3,3,0,3,3,2,3,3,5.0,5.0,5.0,0.0,7.0,7.0,0.0,3.0,9.0,730.0,
-E0420,PLAUSIBLE,1075.8781,C/1970 K1 (White-Ortiz-Bolelli),1075-10-28.87,match-1000-1099.csv E1000-38,predicted_returns n=1,1,1,1,1,1,0,1,1,0,1,1,1.0,1.0,1.0,0.0,12.5,7.5,0.0,0.5,3.5,1536056.0,
+E0420,PLAUSIBLE,1075.8781,C/1970 K1 (White-Ortiz-Bolelli),1075-10-28.87,match-1000-1099.csv E1000-38,predicted_returns n=1,1,1,1,1,1,0,1,1,0,1,1,2.0,2.0,2.0,0.0,13.5,8.5,0.0,1.0,3.5,1536056.0,
 E0422,PLAUSIBLE,1080.6079,C/1936 O1 (Kaho-Kozik-Lis),1080-07-25.74,match-1000-1099.csv E1000-40,predicted_returns n=1,2,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,33293.0,
 E0431,STRONG,1105.9438,C/1843 D1 (Great March comet),1106-01-27.0,review F09,predicted_returns n=1,1,1,1,1,1,1,1,1,1,1,1,23.0,23.0,23.0,19.5,23.0,23.0,22.5,20.0,29.0,204704.0,
-E0435,PLAUSIBLE,1110.5,C/1861 J1 (Great comet),1110-05-16.0,review F04,predicted_returns n=1,7,2,2,2,2,2,2,2,2,2,4,4.0,4.0,4.0,4.0,4.0,4.0,4.0,2.5,7.0,3734.0,
-E0446,PLAUSIBLE (new object),1138.4548,,,lead verdict F20 (records/deep-encyclope,,2,,,,,,,,,,,,,,,,,,,,,not testable (no orbit or no dated positional record)
+E0435,PLAUSIBLE,1110.5,C/1861 J1 (Great comet),1110-05-16.0,review F04,predicted_returns n=2,7,2,2,2,2,2,2,2,2,2,4,4.0,4.0,4.0,4.0,4.0,4.0,4.0,1.5,6.5,15327.0,
+E0446,PLAUSIBLE (new object),1138.4548,,,lead verdict F10 (leads/kreutz.md): Kreu,,2,,,,,,,,,,,,,,,,,,,,,not testable (no orbit or no dated positional record)
 E0484,PLAUSIBLE,1273.1301,153P/Ikeya-Zhang,1273-02-05.0,review F13,predicted_returns n=2,1,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,11.0,4098.0,
 E0491,PLAUSIBLE,1301.5,1P/Halley,1301-10-24.77,match-1300-1399.csv E1301,N-body passage 1301-10-27,5,2,2,2,2,2,2,2,2,2,3,11.5,11.5,11.5,3.0,18.0,14.5,8.5,10.0,16.5,730.0,
 E0492,PLAUSIBLE,1304.0915,C/1939 H1 (Jurlof-Achmarof-Hassel),1304-01-04.96,match-1300-1399.csv E1304a,predicted_returns n=3,2,2,2,2,2,2,2,2,2,2,2,2.0,2.0,2.0,1.5,2.0,2.0,2.0,1.0,3.0,924263.0,
@@ -50,4 +50,4 @@ E0657,PLAUSIBLE,1661.1233,153P/Ikeya-Zhang,1661-01-29.33,match-1600-1700.csv E16
 E0658,PLAUSIBLE (new object),1661.9493,,,lead verdict F18 (leads/new_objects_1661,,5,,,,,,,,,,,,,,,,,,,,,not testable (no orbit or no dated positional record)
 E0660,PLAUSIBLE,1665.2342,C/1846 J1 (Brorsen),1665-04-26.36,match-1600-1700.csv E1665,predicted_returns n=1,8,5,5,5,5,3,6,5,5,5,5,1.0,1.0,1.0,0.0,3.0,1.0,0.5,0.5,4.0,233466.0,
 E0666,PLAUSIBLE,1677.3219,C/1987 B2 (Terasako),1677-05-21.36,match-1600-1700.csv E1677,predicted_returns n=1,3,3,3,3,3,2,3,3,3,3,3,2.0,2.0,2.0,0.0,2.0,2.0,1.0,1.0,5.5,436926.0,
-E0671,PLAUSIBLE,1682.6233,1P/Halley,1682-09-18.83,match-1600-1700.csv E1682,N-body passage 1682-09-07,7,3,3,3,3,2,3,3,3,3,4,5.5,5.5,5.5,0.0,16.0,12.0,2.0,3.0,15.5,730.0,
+E0671,PLAUSIBLE,1682.6233,1P/Halley,1682-09-18.83,match-1600-1700.csv E1682,N-body passage 1682-09-07,7,3,3,3,3,2,3,3,3,3,4,5.0,5.0,5.0,0.0,15.5,11.5,2.0,2.5,15.5,730.0,

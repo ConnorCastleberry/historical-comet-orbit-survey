@@ -1,0 +1,28 @@
+event: E0575
+year: 1500
+title: "Comet of 1500 (C/1500 H1) = C/1861 J1 (Tebbutt), return n = 1"
+records: "M01713, M01714, M01715, M01716, M01717, M01718, M01719, M01720, M01721, M01722, M01723, M01724, M01725, M01726, M01727, M01728"
+n_records: 16
+attributed_comet: "C/1861 J1 (Great comet)"
+return_n: 1
+orientation: "N-body osculating elements of return n = 1 (q 0.8288, i 85.72, Omega 281.07, omega 330.21); M1 4.0"
+T_window: "3-sigma window 1494-04-02 .. 1504-06-22 (10 yr)"
+observations_as_encoded:
+  - {date: "1500-05-08", site: "Beijing 39.9N 116.4E", constraint: "box RA 300-358, Dec -20..+10 deg (above Leibizhen), dawn", date_tolerance_days: 0, limits: "m < 5.5", record: "CN 05-08 above Leibizhen, dawn"}
+  - {date: "1500-05-18", site: "Seoul 37.6N 127.0E", constraint: "mansion Shi (室), dawn", date_tolerance_days: 0, limits: "m < 5.5", record: "KR 05-18 in Yingshi, dawn"}
+  - {date: "1500-06-17", site: "Seoul", constraint: "circle RA 265.5 Dec +72.1 radius 8 deg (above Nushi, in Ziwei; J2000)", date_tolerance_days: 0, limits: "m < 5.5", record: "KR 06-17 above Nushi in Ziwei"}
+  - {date: "1500-07-01", site: "Seoul", constraint: "date only (still seen)", date_tolerance_days: 0, limits: "m < 6.5", record: "KR 07-01 still seen"}
+tolerances_common: "elongation >= 15 deg (match.py default); mansion +-3 deg unless stated; asterism radius + slop as stated; dusk/dawn at nautical twilight (Sun -12 deg)"
+independent_positional_observations: 3
+fitted_T: "4/4 satisfied; T 1500-04-17.0 .. 04-24.0 (best 04-22.0); 7.5 d, i.e. window fraction 2.0e-3 of the 3-sigma window (1.0e-2 of the 1-sigma window); mechanical rows: 1400-1499 run 3/4 (wf 3.1e-3), 1500-1599 run 3/3 (wf 5.0e-3)"
+mechanical_match: "match-1400-1499.csv E1500 C/1861 J1 3/4 (wf 3.1e-3); match-1500-1599.csv E1500 C/1861 J1 3/3 (wf 5.0e-3, KNOWN-CONFIRMED); no other comet fits"
+rivals_tested: "2 match-file rows, see rivals.csv"
+rivals_review_encoding: "review encoding scanned against every library comet (code/strong_rivals.py): other comets fitting all 4 observations: none; fitting the minimum 4 only: none"
+altitude_review: "review: lead_track altitude at Sun -12 deg (ttw_alt_check.out); uniform check at T 1500-04-22: pass, >= 10 deg on 14/14 dated sightings"
+altitude_uniform_rule: "pass at T 1500-04-22.0 (C/1861 J1 (Great comet)): dark altitude >= 10 deg on 14/14 dated sightings; per sighting [1500-05-08*:14 1500-05-08*:14 1500-05-10*:20 1500-05-13*:28 1500-05-18*:44 1500-05-19*:46 1500-05-19:47 1500-05-28*:65 1500-06-10*:61 1500-06-17*:55 1500-06-24*:58 1500-06-30*:60 1500-07-01:58 1500-07-11:63]"
+review_record: "leads/tebbutt_thatcher_wilk.md (Tebbutt n=1); Table 3 no. 3 (Findings F03)"
+review_script: "data/strong_cases/review_sources/leads_code_ttw_tebbutt1500.py; output data/strong_cases/review_sources/leads_code_ttw_tebbutt1500.out; altitude data/strong_cases/review_sources/leads_code_ttw_alt_check.out"
+rule_grade: PLAUSIBLE
+reviewed_grade: STRONG
+decision: "STRONG by review (rule grade PLAUSIBLE)"
+reason: "Three independent positions, all observations satisfied, altitude passed and no rival orbit, but the window fraction (2-5e-3) exceeds 1e-3 because the 3-sigma window of the first previous return is only ten years wide; the review judged the threshold inappropriate for so narrow a window. Literature link: Hasegawa and Nakano 1995; Branham 2014."

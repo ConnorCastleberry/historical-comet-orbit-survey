@@ -1,0 +1,6 @@
+date,site,constraint,date_tolerance_days,other_limits,record / label
+1402-01-17,Kyoto 35.0N 135.8E,"dusk, west",0,m < 4.5,"korea-japan-192: Kyoto, evening, west"
+1402-02-20,Seoul 37.6N 127.0E,mansion Kui (奎) +- 10 deg,0,m < 4,"korea-japan-193: east of Kui, rays to the east"
+1402-03-08,Cairo 30.05N 31.25E,daylight sighting (brightness only),4,m < -2.5,"arabic-026: early Sha'ban, seen in daylight"
+1402-03-10,Moscow 55.75N 37.6E,"dusk, west",6,m < 3,"rus-slavic-026: March, evening, about 12 d"
+1402-03-15,Seoul,date only (still seen),0,m < 4,korea-japan-194/195: still seen to 03-19

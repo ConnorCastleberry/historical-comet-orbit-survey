@@ -1,6 +1,6 @@
-n_obs,events,median_comets,mean_comets,events_unique_fit
-1,234,15.0,17.1,10
-2,58,4.5,6.7,11
-3,12,5.5,5.5,0
-4,3,2.0,1.7,1
-5,1,1.0,1.0,1
+n_obs,events,median_comets,mean_comets,events_unique_fit,rows_median,rows_unique
+1,225,10.0,11.5,22,15.0,10
+2,57,3.0,4.7,16,5.0,11
+3,12,3.0,3.3,4,4.5,0
+4,3,1.0,1.3,2,2.0,1
+5,1,1.0,1.0,1,1.0,1

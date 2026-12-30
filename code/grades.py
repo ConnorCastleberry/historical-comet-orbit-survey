@@ -34,3 +34,102 @@ def altitude_downgrades(path=ALT):
         return sorted(r["event"] for r in csv.DictReader(f)
                       if r["result"] == "FAIL" and r["grade"].startswith("PLAUSIBLE")
                       and r["event"] not in FULL_RANGE_PASS)
+
+
+# ---------------------------------------------------------------------------------------------
+# Rule grades: the grade each record and event receives from the mechanical rule alone, i.e. the
+# per-row strict classification of the match outputs (the rule of Section 4, as implemented when
+# the catalogue was built), WITHOUT the review verdicts (Findings F01-F37) and without the three
+# review corrections of individual match rows (1449 Donati, "1265" 153P, June 877 153P).  The
+# published ("reviewed") grade is the workbook grade plus the altitude rule above.
+import glob
+import re
+from collections import defaultdict
+
+ALT_CHECKED_FILES = {"match-1500-1599.csv", "match-1600-1700.csv", "match-fixdates.csv"}
+RANK = {"STRONG": 0, "PLAUSIBLE": 1, "WEAK": 2, "REJECTED": 3, "NO FIT": 4, "": 5}
+
+
+def _num(x, default=None):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return default
+
+
+def _expand_ids(s):
+    out = []
+    for tok in re.split(r"[;,|\s]+", s or ""):
+        tok = tok.strip("() ")
+        m = re.match(r"^([a-z][a-z0-9-]*?-)(\d{3,4})\.\.(\d{3,4})$", tok)
+        if m:
+            w = len(m.group(2))
+            out += [f"{m.group(1)}{k:0{w}d}" for k in range(int(m.group(2)), int(m.group(3)) + 1)]
+        elif re.match(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*-\d{3,4}$", tok):
+            out.append(tok)
+    return out
+
+
+def _row_rule_grade(m, full_fit):
+    cl = m["classification"]
+    if cl == "UNMATCHED" or not m.get("comet"):
+        return "NO FIT"
+    if cl == "KNOWN-CONTRADICTED":
+        return "REJECTED"
+    n_ok = _num(m.get("n_obs_ok"), 0)
+    notes = m.get("notes", "")
+    wf = _num(m.get("window_fraction"), 1.0)
+    pm = re.search(r"(\d+) independent position", notes)
+    npos = min(n_ok, float(pm.group(1))) if pm else n_ok
+    if re.search(r"\bWEAK\b|no position|very weak|direction only|date only", notes) or npos <= 2:
+        return "WEAK"
+    alt = m["_file"] in ALT_CHECKED_FILES or bool(re.search(r"altitude|max_alt|dark alt|alt >=|alt>=", notes, re.I))
+    others = len(full_fit.get((m["_file"], m.get("event_id", "")), set()) - {re.sub(r"\s*\(.*", "", m["comet"])})
+    full = n_ok >= _num(m.get("n_obs_total"), 99)
+    if alt and wf <= 1e-3 and (cl == "KNOWN-CONFIRMED" and others <= 2 or full and others == 0):
+        return "STRONG"
+    return "PLAUSIBLE"
+
+
+def rule_grades(root=ROOT):
+    """{Master ID: rule grade} for every record, and {Event ID: rule grade} for every event.
+    Records without a match row are 'NOT TESTED'.  The altitude rule is applied to the event rule
+    grades in the same way as to the published grades (events listed by altitude_downgrades())."""
+    rows = []
+    for fn in sorted(glob.glob(os.path.join(root, "data", "matches", "match-*.csv"))):
+        with open(fn, encoding="utf-8") as f:
+            for m in csv.DictReader(f):
+                m = {k: (v or "").strip() for k, v in m.items() if k}
+                m["_file"] = os.path.basename(fn)
+                m["classification"] = m.get("classification", "").upper().replace("_", "-")
+                rows.append(m)
+    full_fit = defaultdict(set)
+    for m in rows:
+        if m["classification"] != "UNMATCHED" and m.get("comet") and _num(m.get("n_obs_total"), 0) > 0 \
+                and _num(m.get("n_obs_ok"), 0) >= _num(m.get("n_obs_total"), 0):
+            full_fit[(m["_file"], m.get("event_id", ""))].add(re.sub(r"\s*\(.*", "", m["comet"]))
+    by_src = defaultdict(list)
+    for m in rows:
+        g = _row_rule_grade(m, full_fit)
+        for i in _expand_ids(m.get("record_ids", "")) or [i for i in re.split(r"[;,|\s]+", m.get("record_ids", "")) if i]:
+            by_src[i].append(g)
+    rec, ev, rec_ev = {}, {}, {}
+    with open(os.path.join(root, "data", "comet_records_master.csv"), encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            src = r["Source file + original id"].split(" : ")[-1].strip()
+            gs = by_src.get(src, [])
+            g = min(gs, key=lambda x: RANK.get(x, 9)) if gs else "NOT TESTED"
+            rec[r["Master ID"]] = g
+            e = r["Event ID"]
+            rec_ev[r["Master ID"]] = e
+            if e and g != "NOT TESTED":
+                if e not in ev or RANK[g] < RANK[ev[e]]:
+                    ev[e] = g
+    down = set(altitude_downgrades())
+    for e in down:
+        if ev.get(e) == "PLAUSIBLE":
+            ev[e] = "WEAK"
+    for mid, e in rec_ev.items():
+        if e in down and rec[mid] == "PLAUSIBLE":
+            rec[mid] = "WEAK"
+    return rec, ev

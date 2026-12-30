@@ -1,0 +1,7 @@
+date,site,constraint,date_tolerance_days,other_limits,record / label
+1105-12-25,Baghdad 33.3N 44.4E,"dusk, west",15,m < 6,review label: Baghdad dusk W
+1106-02-09,Kaesong 37.97N 126.55E,"dusk, west",0,m < 6,review label: Korea dusk SW
+1106-02-10,Kaifeng 34.8N 114.3E,"mansion Kui (奎) +- 8 deg, dusk west",0,m < 6,review label: Song Kui dusk W
+1106-02-13,Armenia/Edessa 37.2N 38.8E,"dusk, west",0,m < 6,review label: Armenia dusk SW
+1106-02-16,England 51.5N 1.0W,"dusk, west",0,m < 6,review label: England dusk SW
+1106-02-06,Thang Long 21.03N 105.85E,"dusk, west",5,m < 6,review label: Dai Viet dusk W

@@ -1,0 +1,30 @@
+event: E0431
+year: 1106
+title: "Great Comet of 1106 (X/1106 C1) as a Kreutz sungrazer"
+records: "M01081, M01082, M01083, M01084, M01085, M01086, M01087, M01088, M01089, M01090, M01091, M01092, M01093, M01094, M01095, M01096, M01098"
+n_records: 17
+attributed_comet: "Kreutz sungrazer (orbit of C/1843 D1 used for the tests; also C/1882 R1-B, R1-C, C/1965 S1-A)"
+return_n: 1
+orientation: "N-body osculating elements of each Kreutz member (predicted_returns.csv); all members have nearly the same orientation, so geometry cannot tell them apart"
+T_window: "C/1843 D1 n=1: 3-sigma window 1054 .. 1614"
+observations_as_encoded:
+  - {date: "1105-12-25", site: "Baghdad 33.3N 44.4E", constraint: "dusk, west", date_tolerance_days: 15, limits: "m < 6", record: "review label: Baghdad dusk W"}
+  - {date: "1106-02-09", site: "Kaesong 37.97N 126.55E", constraint: "dusk, west", date_tolerance_days: 0, limits: "m < 6", record: "review label: Korea dusk SW"}
+  - {date: "1106-02-10", site: "Kaifeng 34.8N 114.3E", constraint: "mansion Kui (奎) +- 8 deg, dusk west", date_tolerance_days: 0, limits: "m < 6", record: "review label: Song Kui dusk W"}
+  - {date: "1106-02-13", site: "Armenia/Edessa 37.2N 38.8E", constraint: "dusk, west", date_tolerance_days: 0, limits: "m < 6", record: "review label: Armenia dusk SW"}
+  - {date: "1106-02-16", site: "England 51.5N 1.0W", constraint: "dusk, west", date_tolerance_days: 0, limits: "m < 6", record: "review label: England dusk SW"}
+  - {date: "1106-02-06", site: "Thang Long 21.03N 105.85E", constraint: "dusk, west", date_tolerance_days: 5, limits: "m < 6", record: "review label: Dai Viet dusk W"}
+tolerances_common: "elongation >= 15 deg (match.py default); mansion +-3 deg unless stated; asterism radius + slop as stated; dusk/dawn at nautical twilight (Sun -12 deg)"
+independent_positional_observations: 1
+fitted_T: "minimum 5 of 6 required; 6/6 satisfied for every Kreutz orientation tested: T 1106-01-21 .. 02-03 (best 01-27); secondary T 03-03 .. 03-09 with 5/6. Mechanical row (match-1100-1199.csv E1106): C/1843 D1 6/6, T 1106-01-27, window fraction 3e-5 to 1e-4."
+mechanical_match: "match-1100-1199.csv E1106: C/1843 D1 n=1-3 and C/1882 R1-B 6/6 (KNOWN-CONFIRMED); C/1911 O1 and C/1939 H1 5/6"
+rivals_tested: "7 match-file rows, see rivals.csv"
+rivals_review_encoding: "review encoding scanned against every library comet (code/strong_rivals.py): other comets fitting all 6 observations: C/1743 X1, C/1854 R1, C/1882 R1-B, C/1911 O1, C/1963 R1, C/1965 S1-A, C/1970 K1; fitting the minimum 5 only: C/1846 J1, C/1855 L1, C/1939 H1, C/1941 B1, C/1976 D1"
+altitude_review: "uniform check at T 1106-01-27 with C/1843 D1: pass, >= 10 deg on 5/6 dated sightings (8 deg on 02-09)"
+altitude_uniform_rule: "pass at T 1106-01-27.0 (C/1843 D1 (Great March comet)): dark altitude >= 10 deg on 5/6 dated sightings; per sighting [1106-02-06:31 1106-02-09:8 1106-02-10*:11 1106-02-13:16 1106-02-15:19 1106-02-16:12]"
+review_record: "leads/kreutz.md (summary table and evidence table, E1106); Table 3 no. 9 (Findings F09)"
+review_script: "data/strong_cases/review_sources/leads_code_kreutz_lead.py (E1106 observation set)"
+rule_grade: WEAK
+reviewed_grade: STRONG
+decision: "STRONG by review (rule grade WEAK)"
+reason: "One positional observation (Kui) plus five dated dusk-west sightings in eleven cultures; the rule requires three positional observations. The review graded the event strong as a Kreutz sungrazer because the six dusk constraints fix T to two weeks for any Kreutz orientation and the identification is established in the literature (Marsden 1967; Hasegawa and Nakano 2001; Sekanina 2025). The grade does not discriminate between Kreutz members, nor between Kreutz and non-Kreutz orbits beyond the period argument."

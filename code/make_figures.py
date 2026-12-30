@@ -34,24 +34,43 @@ def pr(s):
     if "/" in s: a,b=s.split("/"); return float(a),float(b)
     return np.nan,np.nan
 ca[["ok","tot"]]=ca["Obs ok / total"].apply(lambda s: pd.Series(pr(s)))
-full=ca[(ca.ok>=ca.tot)&(ca.tot>0)]
-k=full.groupby(["Event ID (master)","tot"]).size().reset_index(name="k")
+# One observation set per event and one count per physical comet (revision 7):
+# * an event matched under several encodings (sub-events of an era run, or a re-dated encoding in
+#   match-fixdates.csv) is counted once: the re-dated encoding if there is one (its dates supersede
+#   the original ones), otherwise the encoding(s) with the largest number of observations;
+# * the count is the number of distinct physical comets fitting completely: several returns of one
+#   comet, its "[historic]" orbit and the fragments of one split comet (C/1882 R1-A..D, C/1965 S1-A/B)
+#   count once.  Events without any complete fit are not in the table (as before).
+EV="Event ID (master)"
+ca["fd"]=ca["Matches file"].eq("match-fixdates.csv")
+ca["phys"]=(ca["Candidate comet"].astype(str).str.split(" (",regex=False).str[0].str.split(" [",regex=False).str[0]
+            .str.strip().str.replace(r"-[A-Z]$","",regex=True))
+c2=ca[~ca.groupby(EV)["fd"].transform("any")|ca.fd]
+sel=c2[c2.tot==c2.groupby(EV)["tot"].transform("max")].copy()
+full=sel[(sel.ok>=sel.tot)&(sel.tot>0)]
+k=full.groupby([EV,"tot"])["phys"].nunique().reset_index(name="k")
+assert not k[EV].duplicated().any()
+k_rows=full.groupby([EV,"tot"]).size().reset_index(name="k")   # previous definition (rows), for comparison
 rows=[]
 for n in [1,2,3,4,5]:
-    s=k[k.tot==n].k
-    if len(s): rows.append(dict(n_obs=n,events=len(s),median_comets=s.median(),mean_comets=round(s.mean(),1),events_unique_fit=int((s==1).sum())))
+    s=k[k.tot==n].k; s0=k_rows[k_rows.tot==n].k
+    if len(s): rows.append(dict(n_obs=n,events=len(s),median_comets=s.median(),mean_comets=round(s.mean(),1),events_unique_fit=int((s==1).sum()),
+                                rows_median=s0.median(),rows_unique=int((s0==1).sum())))
 le=pd.DataFrame(rows); le.to_csv(TAB+"table_lookelsewhere.csv",index=False); print(le)
-s1=ca[ca["Obs ok / total"].astype(str)=="1/1"]
-pe=s1.groupby("Candidate comet")["Event ID (master)"].nunique().sort_values(ascending=False)
-pe.head(15).to_csv(TAB+"table_promiscuous_comets.csv"); print(len(s1),s1["Event ID (master)"].nunique(),pe.head(5))
+s1=sel[(sel.tot==1)&(sel.ok==1)]
+pe=s1.groupby("phys")[EV].nunique().sort_values(ascending=False)
+pe.head(15).to_csv(TAB+"table_promiscuous_comets.csv")
+print("single-position fit rows",len(s1),"events",s1[EV].nunique(),"comet-event pairs",len(s1.drop_duplicates([EV,"phys"])))
+print(pe.head(5)); print("window fraction of single-position fit rows: median",s1["Window fraction"].median(),"p90",s1["Window fraction"].quantile(0.9))
 fig,axs=plt.subplots(3,1,figsize=(6,5),sharex=True)
+kmax=int(k.k.max())
 for ax,(n,c) in zip(axs,[(1,"#b2182b"),(2,"#ef8a62"),(3,"#2166ac")]):
     v=k[k.tot==n].k
-    ax.hist(v,bins=np.arange(0.5,50.5,1),color=c)
+    ax.hist(v,bins=np.arange(0.5,kmax+1.5,1),color=c)
     ax.axvline(v.median(),color="k",lw=0.8,ls="--")
     ax.text(0.98,0.85,f"{n} observation{'s' if n>1 else ''} per event: {len(v)} events, median {v.median():g} comets",transform=ax.transAxes,ha="right",fontsize=8)
     ax.set_ylabel("Events")
-axs[-1].set_xlabel("Number of catalogued comets that fit the event completely")
+axs[-1].set_xlabel("Number of distinct catalogued comets that fit the event completely")
 plt.tight_layout(); plt.savefig(OUT+"fig2_lookelsewhere.png",dpi=300); plt.close()
 # graded findings table
 f=x.parse("Findings")[["ID","Event/date","Comet","Verdict","New or previously published (with reference)"]]
@@ -61,11 +80,27 @@ f.loc[m,["Comet","Verdict","Status"]]=["duplicate of SN 1181 (misfiled under Sha
 # uniform altitude rule (code/grades.py): F07 (E0113, AD 149) passes it over its fitted T range and keeps the
 # review verdict; F08 (E0054, 110 BC) is kept weak (Santai untested on the catalogued-date encoding)
 f.loc[f["ID"]=="F08","Verdict"]="weak (plausible on review; dark-sky altitude rule)"
-f.to_csv(TAB+"table_graded_outcomes.csv",index=False)
-ev=x.parse("Events"); ev["sc"]=ev["Strict classification"].fillna("NOT TESTED").str.split(" ").str[0]
+ev=x.parse("Events"); ev["sc"]=ev["Strict classification"].fillna("NOT TESTED").str.split(" ").str[0].replace({"NO":"NO FIT","NOT":"NOT TESTED"})
 ev.loc[ev["Event ID"].isin(DOWN)&(ev["sc"]=="PLAUSIBLE"),"sc"]="WEAK"
 print(ev["sc"].value_counts())
-ev[["Event ID","First year (number)","sc"]].rename(columns={"sc":"grade"}).to_csv(TAB+"event_grades.csv",index=False)
+# rule grade (mechanical rule of Section 4 + altitude rule, no review verdicts) next to the published (reviewed) grade
+from grades import rule_grades
+RREC,REV=rule_grades()
+ev["rule_grade"]=ev["Event ID"].map(REV).fillna("NOT TESTED")
+ev[["Event ID","First year (number)","sc","rule_grade"]].rename(columns={"sc":"reviewed_grade"}).to_csv(TAB+"event_grades.csv",index=False)
+print("events, reviewed (rows) vs rule (columns):"); print(pd.crosstab(ev["sc"],ev["rule_grade"]))
+d["rule_grade"]=d["Master ID"].map(RREC)
+print("records, reviewed vs rule:"); print(pd.crosstab(d["sc"],d["rule_grade"]))
+pd.crosstab(d["sc"],d["rule_grade"]).to_csv(TAB+"table_rule_vs_reviewed_records.csv")
+gmap=dict(zip(ev["Event ID"],ev["sc"]))
+def grades_of(ids,mp):
+    out=[mp.get(e.strip(),"NOT TESTED") for e in str(ids).split(",") if e.strip().startswith("E")]
+    return "; ".join(dict.fromkeys(o for o in out if o))
+fx=x.parse("Findings")[["ID","Master event IDs"]]
+f=f.merge(fx,on="ID",how="left")
+f["Rule grade (event)"]=f["Master event IDs"].apply(lambda s: grades_of(s,REV))
+f["Reviewed grade (event)"]=f["Master event IDs"].apply(lambda s: grades_of(s,gmap))
+f.to_csv(TAB+"table_graded_outcomes.csv",index=False)
 
 # Fig. 3: placebo (false-alarm) calibration, written by code/placebo_null.py
 ps=TAB+"placebo_summary.csv"

@@ -127,7 +127,7 @@ def load_comet(name, path=ELEMENTS_CSV):
     r = hits[0]
     return dict(name=r["name"], q=float(r["q"]), e=float(r["e"]), i=float(r["i"]),
                 om=float(r["om"]), w=float(r["w"]), tp=float(r["tp_jd"]),
-                per_y=_f(r.get("per_y")), M1=_f(r.get("M1"), 6.0) or 6.0,
+                per_y=_f(r.get("per_y")), M1=_f(r.get("M1"), 6.0),
                 per_sigma_y=_f(r.get("per_sigma_y")), epoch=_f(r.get("epoch"), float(r["tp_jd"])))
 
 
@@ -210,7 +210,9 @@ def evaluate_obs(comet, obs: Observation, T, jd_ut=None):
         pos_ok &= s <= a_rad + obs.asterism_slop
         sep = np.maximum(sep, np.maximum(s - a_rad, 0.0))
     # --- brightness / elongation
-    M1 = comet.get("M1") or 6.0
+    M1 = comet.get("M1")
+    if M1 is None or (isinstance(M1, float) and np.isnan(M1)):
+        M1 = 6.0   # missing only; M1 = 0 is a valid absolute magnitude
     mag = astro.comet_magnitude(M1, g["r"], g["delta"], comet.get("n", 4.0))
     elong_ok = g["elong"] >= obs.min_elong
     mag_ok = mag <= obs.mag_limit

@@ -1,0 +1,31 @@
+event: E0638
+year: 1607
+title: "1P/Halley, return of 1607 (n = 5)"
+records: "M02008, M02009, M02010, M02011, M02012, M02013, M02014, M02015, M02016, M02017, M02018, M02019, M02020, M02021, M02022"
+n_records: 15
+attributed_comet: "1P/Halley"
+return_n: 5
+orientation: "N-body passage of 1P/Halley; M1 5.5 (literature, approximate)"
+T_window: "T scanned 1606-09-14 .. 1608-10-25"
+observations_as_encoded:
+  - {date: "1607-09-14", site: "Seoul 37.57N 126.98E", constraint: "asterism Santai (三台), radius + 12 deg", date_tolerance_days: 7, limits: "m < 4", record: "Korea, 7th month: Santai -> pole -> Langwei"}
+  - {date: "1607-09-21", site: "Beijing 39.9N 116.4E", constraint: "mansion Jing (井)", date_tolerance_days: 0, limits: "m < 4", record: "Ming 09-21 Dongjing"}
+  - {date: "1607-09-29", site: "Seoul", constraint: "dusk, west (direction only)", date_tolerance_days: 0, limits: "m < 4", record: "Korea 09-29 NW at dusk"}
+  - {date: "1607-10-04", site: "Seoul", constraint: "circle RA 240, Dec +5, radius 16 deg at 20 h (Tianshi west wall)", date_tolerance_days: 0, limits: "m < 4", record: "Korea 10-04 Tianshi west wall"}
+  - {date: "1607-10-12", site: "Beijing", constraint: "mansion Fang (房) du 5 +- 6", date_tolerance_days: 0, limits: "m < 4", record: "Ming 10-12 Fang -> Xin"}
+  - {date: "1607-10-24", site: "Seoul", constraint: "circle RA 240, Dec +5, radius 16 deg at 20 h (Tianshi west wall, first star)", date_tolerance_days: 0, limits: "m < 4", record: "Korea 10-24 (star ambiguous)"}
+  - {date: "1607-10-26", site: "Beijing", constraint: "dawn, east (direction only)", date_tolerance_days: 0, limits: "m < 4", record: "Manchu 10-26 east"}
+tolerances_common: "elongation >= 15 deg (match.py default); mansion +-3 deg unless stated; asterism radius + slop as stated; dusk/dawn at nautical twilight (Sun -12 deg)"
+independent_positional_observations: 4
+fitted_T: "5/7 satisfied (4 independent positions); T 1607-10-24 .. 10-25 (best 10-24.5); window fraction 8.6e-4; failed: 10-24 Tianshi first star (ambiguous) and 10-26 east"
+mechanical_match: "match-1600-1700.csv E1607: 1P/Halley 5/7, KNOWN-CONFIRMED; no other comet fits the event fully (1 row)"
+rivals_tested: "1 match-file rows, see rivals.csv"
+rivals_review_encoding: "the era run scanned every candidate comet with this encoding; none other fits"
+altitude_review: "the 1600-1700 run applied the altitude filter during the scan"
+altitude_uniform_rule: "not in altitude_pre1500.csv (event after 1500)"
+review_record: "none (graded by the mechanical rule)"
+review_script: "data/strong_cases/review_sources/matches_code_match-1600-1700_run.py (event E1607)"
+rule_grade: STRONG
+reviewed_grade: STRONG
+decision: "STRONG (rule)"
+reason: "Meets the rule: four independent positions satisfied, altitude filtered, window fraction 8.6e-4 < 1e-3, literature-confirmed link with no rival orbit fitting completely. Known return of Halley."

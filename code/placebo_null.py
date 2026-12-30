@@ -1,6 +1,14 @@
 """Monte Carlo false-alarm calibration of the grading rules (placebo test).
 
-Run from the repository root:  python3 code/placebo_null.py [--n1 1000] [--n2 16] [--procs 4] [--slop 3] [--tag _x]
+Run from the repository root:  python3 code/placebo_null.py [--n1 1000] [--n2 16] [--procs 4] [--slop 3]
+                               [--cands all|modern] [--tag _x]
+
+Candidate population (--cands): "all" (default) = every non-periodic comet of the
+orbit library whose N-body 3-sigma window overlaps the event dates within a year,
+i.e. the 218 SBDB comets (data/predicted_returns.csv) AND the 39 historic and
+literature orbits (data/predicted_returns_historic.csv), as in the era runs;
+"modern" = data/predicted_returns.csv only (the population of the first version
+of this script, kept as a sensitivity case).
 
 All events are encoded uniformly from the catalogue (uniform_obs.py).  For every
 event with >= 3 positional observations (the minimum for PLAUSIBLE) the scan is
@@ -49,11 +57,14 @@ YEAR = 365.25
 G = {}
 
 
-def _init(slop=U.SLOP):
+HISTORIC = os.path.join(U.DATA, "predicted_returns_historic.csv")
+
+
+def _init(slop=U.SLOP, cands="all"):
     G["slop"] = slop
     G["R"] = U.load_records()
     G["E"] = U.event_observations(G["R"])
-    G["C"] = U.load_candidates()
+    G["C"] = U.load_candidates() + (U.load_candidates(HISTORIC) if cands == "all" else [])
     G["pool"] = U.all_positions_pool(G["R"])
 
 
@@ -137,10 +148,12 @@ def main():
     ap.add_argument("--procs", type=int, default=4)
     ap.add_argument("--seed", type=int, default=20261219)
     ap.add_argument("--slop", type=float, default=U.SLOP, help="position tolerance added to mansions/asterisms (deg)")
+    ap.add_argument("--cands", default="all", choices=("all", "modern"),
+                    help="candidate orbits: all = SBDB + historic library (default); modern = SBDB only")
     ap.add_argument("--tag", default="", help="suffix for the output file names")
     ap.add_argument("--limit", type=int, default=0, help="test mode: first N multi-observation events only")
     a = ap.parse_args()
-    _init(a.slop)
+    _init(a.slop, a.cands)
     E = G["E"]
     multi = sorted(e for e, v in E.items() if len(v) >= 3)
     single = sorted(e for e, v in E.items() if len(v) == 1)
@@ -148,7 +161,7 @@ def main():
         multi, single = multi[:a.limit], single[:a.limit]
     jobs = [(e, a.n1, a.n2, a.seed + k) for k, e in enumerate(multi)] + [(e, 0, 0, 0) for e in single]
     t0 = time.time()
-    with Pool(a.procs, initializer=_init, initargs=(a.slop,)) as p:
+    with Pool(a.procs, initializer=_init, initargs=(a.slop, a.cands)) as p:
         rows = []
         for k, r in enumerate(p.imap_unordered(work_event, jobs, chunksize=1)):
             rows.append(r)
@@ -169,7 +182,7 @@ def main():
     M = [r for r in rows if r["n_obs"] >= 3]
     S = [r for r in rows if r["n_obs"] == 1]
     lines = [f"placebo_null.py: {len(M)} events with >=3 positional observations, {len(S)} single-observation events; "
-             f"position tolerance {a.slop} deg; N1 = N3 = {a.n1} position-randomised/track-rotated trials and N2 = {a.n2} date-shifted trials per event; run time {rt:.0f} s.",
+             f"position tolerance {a.slop} deg; candidate orbits: {a.cands}; N1 = N3 = {a.n1} position-randomised/track-rotated trials and N2 = {a.n2} date-shifted trials per event; run time {rt:.0f} s.",
              "Per-event chance rate (Wilson 1-sigma interval), pooled over events in each class:"]
     summ = []
     for lab, sel in (("3", lambda r: r["n_obs"] == 3), ("4-5", lambda r: 4 <= r["n_obs"] <= 5),

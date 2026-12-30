@@ -1,0 +1,5 @@
+date,site,constraint,date_tolerance_days,other_limits,record / label
+1500-05-08,Beijing 39.9N 116.4E,"box RA 300-358, Dec -20..+10 deg (above Leibizhen), dawn",0,m < 5.5,"CN 05-08 above Leibizhen, dawn"
+1500-05-18,Seoul 37.6N 127.0E,"mansion Shi (室), dawn",0,m < 5.5,"KR 05-18 in Yingshi, dawn"
+1500-06-17,Seoul,"circle RA 265.5 Dec +72.1 radius 8 deg (above Nushi, in Ziwei; J2000)",0,m < 5.5,KR 06-17 above Nushi in Ziwei
+1500-07-01,Seoul,date only (still seen),0,m < 6.5,KR 07-01 still seen
