@@ -13,8 +13,9 @@ data/raw/sbdb_published/ (fetched 2026-12-31 from https://ssd-api.jpl.nasa.gov/s
 Two angles are given: between the orbit poles, and between the perihelion directions.  A fit is
 called CONTRADICTED when either angle exceeds 45 deg (a published orbit from naked-eye positions
 is uncertain by ~10-20 deg in these angles; 45 deg is a deliberately generous threshold), and when
-the fitted comet is a different body from a known periodic return.  The threshold is a stated
-choice, not part of the grading rules.
+the fitted comet is a different body from a known periodic return.  The 45 deg limit was chosen after
+the results were seen; since revision 10 it is part of the grading rules (row_checks: every match row of
+an encoding paired with a published orbit, graded REJECTED by grades.rule_grades when CONTRADICTED).
 
 Output: data/derived/published_orbit_comparison.csv
 """
@@ -23,6 +24,7 @@ import glob
 import json
 import math
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, "data")
@@ -71,8 +73,27 @@ def ang(a, b):
     return math.degrees(math.acos(max(-1.0, min(1.0, sum(x * y for x, y in zip(a, b))))))
 
 
+SBDB_QUERY = os.path.join(D, "raw", "sbdb_published", "sbdb_query_tp_before_1720.json")
+
+
+def sbdb_query():
+    """Every SBDB comet orbit with perihelion before 1720 (sbdb_query.api, fields pdes,name,tp,q,e,i,om,w,per;
+    fetched 2026-12-31): {designation: dict(tp, q, i, om, w)}.  Numbered periodic comets are left out (they are
+    tested as known returns)."""
+    j = json.load(open(SBDB_QUERY))
+    out = {}
+    for x in j["data"]:
+        if not re.match(r"^-?\d+ [A-Z]\d", x[0]):
+            continue
+        d = x[0] if x[0].startswith("-") else "C/" + x[0]
+        out[d] = dict(tp=float(x[2]), q=float(x[3]), i=float(x[5]), om=float(x[6]), w=float(x[7]), src="SBDB query")
+    return out
+
+
 def published(desig):
     fn = os.path.join(D, "raw", "sbdb_published", desig.replace(" ", "_").replace("/", "_") + ".json")
+    if not os.path.exists(fn):
+        return sbdb_query()[desig]
     j = json.load(open(fn))
     e = {x["name"]: float(x["value"]) for x in j["orbit"]["elements"] if x["value"] is not None}
     return dict(q=e["q"], i=e["i"], om=e["om"], w=e["w"], src=j["orbit"].get("source", ""))
@@ -149,27 +170,84 @@ def main():
           sorted(e for e, v in ev.items() if all(v) and (IDS.get(e) or ("x",))[0]))
 
 
-# match-file sub-events of comets with a published (SBDB) orbit: every row is checked (row_checks)
-ROW_EVENTS = {("match-1300-1399.csv", "E1304a"): "C/1304 C1", ("match-1300-1399.csv", "E1304b"): "C/1304 Y1",
-              ("match-1400-1499.csv", "E1402"): "C/1402 D1", ("match-fixdates.csv", "FD-1402"): "C/1402 D1",
-              ("match-1400-1499.csv", "E1449"): "C/1449 Y1", ("match-1400-1499.csv", "E1468"): "C/1468 S1",
-              ("match-1400-1499.csv", "E1500"): "C/1500 H1", ("match-1500-1599.csv", "E1500"): "C/1500 H1",
-              ("match-1500-1599.csv", "E1596"): "C/1596 N1", ("match-1600-1700.csv", "E1618a"): "C/1618 W1",
-              ("match-1600-1700.csv", "E1618b"): "C/1618 W1", ("match-1600-1700.csv", "E1661"): "C/1661 C1",
-              ("match-1600-1700.csv", "E1665"): "C/1665 F1", ("match-1600-1700.csv", "E1677"): "C/1677 H1",
-              ("match-1600-1700.csv", "E1686"): "C/1686 R1"}
+# Pairing of match-file encodings with published orbits (revision 12).  An SBDB orbit (non-numbered comets,
+# perihelion before 1720) is a candidate identification of an encoding when (a) its perihelion falls between
+# 60 days before the first and 30 days after the last dated sighting of the encoding, or (b) the first dated
+# sighting falls within 30 days of the half-month of the designation (e.g. 1299 B1: 16-31 January 1299).  When several orbits qualify
+# (e.g. the three comets of 1618), a fit is CONTRADICTED only if it differs by more than LIMIT from every one.
+# The pairs are written to data/derived/published_orbit_pairings.csv for checking.
+WINDOW_BEFORE, WINDOW_AFTER, DESIG_SLACK = 60.0, 30.0, 30.0
+HALF = "ABCDEFGHJKLMNOPQRSTUVWXY"
+# encodings whose dated sightings cannot be parsed, or pairs fixed by hand after inspection
+EXTRA_PAIRS = {("match-1500-1599.csv", "E1500"): ["C/1500 H1"]}
+
+
+def _jd(s):
+    m = re.match(r"^\+?(-?\d+)-(\d+)(?:-(\d+))?", (s or "").strip())
+    if not m:
+        return None
+    y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3) or 15)
+    a = (14 - mo) // 12
+    yy, mm = y + 4800 - a, mo + 12 * a - 3
+    if (y, mo) > (1582, 10):
+        return d + (153 * mm + 2) // 5 + 365 * yy + yy // 4 - yy // 100 + yy // 400 - 32045 - 0.5
+    return d + (153 * mm + 2) // 5 + 365 * yy + yy // 4 - 32083 - 0.5
+
+
+def _desig_near(desig, jd):
+    """True if jd lies within DESIG_SLACK days of the half-month given by the designation's letter."""
+    m = re.match(r"^(?:C/)?(-?\d+) ([A-Z])\d", desig)
+    if not m or m.group(2) not in HALF:
+        return False
+    k = HALF.index(m.group(2))
+    mo, first = k // 2 + 1, k % 2 == 0
+    j0 = _jd(f"{m.group(1)}-{mo:02d}-{1 if first else 16:02d}")
+    j1 = j0 + (15 if first else 16)
+    return j0 - DESIG_SLACK <= jd <= j1 + DESIG_SLACK
+
+
+def orbit_pairs():
+    """{(match file, encoding): [published orbit designations]}"""
+    Q = sbdb_query()
+    span = {}
+    for fn in sorted(glob.glob(os.path.join(D, "matches", "match-*.csv"))):
+        for m in csv.DictReader(open(fn, encoding="utf-8")):
+            a, b = _jd(m.get("date_first")), _jd(m.get("date_last"))
+            a = a if a is not None else b
+            b = b if b is not None else a
+            if a is None:
+                continue
+            k = (os.path.basename(fn), m["event_id"])
+            s = span.setdefault(k, [a, b])
+            s[0], s[1] = min(s[0], a), max(s[1], b)
+    pairs = {}
+    for k, (a, b) in span.items():
+        c = [d for d, o in Q.items() if a - WINDOW_BEFORE <= o["tp"] <= b + WINDOW_AFTER or _desig_near(d, a)]
+        if c:
+            pairs[k] = sorted(c)
+    for k, v in EXTRA_PAIRS.items():
+        pairs[k] = sorted(set(pairs.get(k, [])) | set(v))
+    with open(os.path.join(D, "derived", "published_orbit_pairings.csv"), "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["file", "event_id", "first_sighting_jd", "last_sighting_jd", "published_orbits", "perihelion_jd"])
+        for k in sorted(pairs):
+            a, b = span.get(k, ("", ""))
+            w.writerow([k[0], k[1], a, b, ";".join(pairs[k]), ";".join(str(Q[d]["tp"]) for d in pairs[k])])
+    return pairs
 
 
 def row_checks():
-    """Pole and perihelion-direction angles between the comet of every match row of ROW_EVENTS (at the
-    row's return) and the published orbit; rows above LIMIT are CONTRADICTED and are graded REJECTED
-    by grades.rule_grades.  Output: data/derived/row_orbit_check.csv"""
+    """Pole and perihelion-direction angles between the comet of every fitted match row of every encoding
+    paired with a published orbit (orbit_pairs) and that orbit; rows above LIMIT for every paired orbit are
+    CONTRADICTED and are graded REJECTED by grades.rule_grades.  Output: data/derived/row_orbit_check.csv"""
     RET = returns()
     out = []
-    for (fn, ev), desig in ROW_EVENTS.items():
-        P = published(desig)
-        a = vec(P["i"], P["om"], P["w"])
-        for m in csv.DictReader(open(os.path.join(D, "matches", fn), encoding="utf-8")):
+    files = {}
+    for (fn, ev), desigs in sorted(orbit_pairs().items()):
+        if fn not in files:
+            files[fn] = list(csv.DictReader(open(os.path.join(D, "matches", fn), encoding="utf-8")))
+        Ps = [(d, published(d)) for d in desigs]
+        for m in files[fn]:
             if m["event_id"] != ev or not m["comet"].strip():
                 continue
             base = m["comet"].split(" (")[0].strip()
@@ -183,16 +261,22 @@ def row_checks():
                 continue
             r = r[0] if n is not None else min(r, key=lambda x: abs(x["yr"] - float(m["T_best"].lstrip("+")[:5] or 0)))
             b = vec(r["i"], r["om"], r["w"])
-            dp, dq = ang(a[0], b[0]), ang(a[1], b[1])
+            best = None
+            for d, P in Ps:
+                a = vec(P["i"], P["om"], P["w"])
+                dp, dq = ang(a[0], b[0]), ang(a[1], b[1])
+                if best is None or max(dp, dq) < max(best[1], best[2]):
+                    best = (d, dp, dq)
+            d, dp, dq = best
             out.append(dict(file=fn, event_id=ev, comet=m["comet"], return_n=m["return_n"], T_best=m["T_best"],
-                            n_obs=f"{m['n_obs_ok']}/{m['n_obs_total']}", published_orbit=desig, pole_angle=round(dp, 1),
-                            perihelion_angle=round(dq, 1), verdict="CONTRADICTED" if max(dp, dq) > LIMIT else "consistent"))
+                            n_obs=f"{m['n_obs_ok']}/{m['n_obs_total']}", published_orbit=d,
+                            orbits_paired=";".join(desigs), pole_angle=round(dp, 1), perihelion_angle=round(dq, 1),
+                            verdict="CONTRADICTED" if max(dp, dq) > LIMIT else "consistent"))
     with open(os.path.join(D, "derived", "row_orbit_check.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, list(out[0]))
         w.writeheader()
         w.writerows(out)
-    for r in out:
-        print(r["event_id"], r["comet"][:22], r["return_n"], r["n_obs"], r["pole_angle"], r["perihelion_angle"], r["verdict"])
+    print(len(out), "match rows checked;", sum(r["verdict"] == "CONTRADICTED" for r in out), "contradicted")
 
 
 if __name__ == "__main__":

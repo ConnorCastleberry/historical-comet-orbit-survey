@@ -169,6 +169,28 @@ def _row_rule_grade(m, full_fit, pos=None, altc=None, alt_override=False, orb=No
     return "PLAUSIBLE"
 
 
+# Record ids attached to an encoding whose dates they do not share (found by comparing each record's year
+# with the encoding's dates, revision 12).  They describe other apparitions, contributed no position to the
+# fit, and are dropped from that encoding's record list; records left without an encoding are NOT TESTED.
+STRAY_RECORD_IDS = {
+    ("match-1400-1499.csv", "E1402"): {"persian-ottoman-other-016",   # Ibn Iyas, Rabi' II 879 AH = Aug 1474
+                                       "persian-ottoman-other-017"},  # al-'Aydarus, 905 AH = 1500 (in E1500)
+    ("match-fixdates.csv", "FD-1402"): {"persian-ottoman-other-016", "persian-ottoman-other-017"},
+    ("match-1400-1499.csv", "E1433"): {"persian-ottoman-other-018"},  # al-'Aydarus, 985 AH = 1577 (in E1577)
+    ("match-fixdates.csv", "FD-1264"): {"persian-ottoman-other-012",  # al-Makin, 379 AH = 989
+                                        "persian-ottoman-other-013",  # Bar Hebraeus, reign of Justin I (520)
+                                        "persian-ottoman-other-014"},  # Ibn Iyas, 860 AH = 1456
+}
+
+
+def _drop_stray(m):
+    bad = STRAY_RECORD_IDS.get((m["_file"], m.get("event_id", "")))
+    if bad and m.get("record_ids"):
+        toks = [t for t in re.split(r";", m["record_ids"]) if re.sub(r"\(.*", "", t).strip() not in bad]
+        m["record_ids"] = ";".join(toks)
+    return m
+
+
 def load_match_rows(root=ROOT):
     rows = []
     for fn in sorted(glob.glob(os.path.join(root, "data", "matches", "match-*.csv"))):
@@ -177,7 +199,7 @@ def load_match_rows(root=ROOT):
                 m = {k: (v or "").strip() for k, v in m.items() if k}
                 m["_file"] = os.path.basename(fn)
                 m["classification"] = m.get("classification", "").upper().replace("_", "-")
-                rows.append(m)
+                rows.append(_drop_stray(m))
     return rows
 
 
@@ -224,3 +246,27 @@ def rule_grades(root=ROOT, fixed=True):
         if e in down and rec[mid] == "PLAUSIBLE":
             rec[mid] = "WEAK"
     return rec, ev
+
+
+def graded_fits(root=ROOT):
+    """{Event ID: set of comets} -- the comets of the match rows that give each STRONG or PLAUSIBLE event its
+    rule grade (used to classify events as periodic returns or not by the fit that grades them)."""
+    rows = load_match_rows(root)
+    full_fit = full_fits(rows)
+    pos, altc, orb = positional_counts(), altitude_credit(), orbit_contradictions()
+    _, ev = rule_grades(root)
+    src2ev = {}
+    with open(os.path.join(root, "data", "comet_records_master.csv"), encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            src2ev[r["Source file + original id"].split(" : ")[-1].strip()] = r["Event ID"]
+    out = defaultdict(set)
+    for m in rows:
+        g = _row_rule_grade(m, full_fit, pos, altc, orb=orb)
+        if g not in ("STRONG", "PLAUSIBLE"):
+            continue
+        for i in _expand_ids(m.get("record_ids", "")):
+            e = src2ev.get(i)
+            if e and ev.get(e) == g:
+                out[e].add(re.sub(r"\s*\(.*", "", m["comet"]))
+    return dict(out)
+

@@ -11,6 +11,8 @@ record (the duplicates are flagged, not merged).
 Outputs: data/derived/table_recovery_known_returns.csv, data/derived/table_known_vs_new.csv
 """
 import os
+import re
+import sys
 
 import pandas as pd
 
@@ -37,13 +39,20 @@ def main():
     tested = r[r.rule_grade != "NOT TESTED"]
     print("established returns", len(r), "tested", len(tested))
     print("rule:", tested.rule_grade.value_counts().to_dict(), "| reviewed:", tested.reviewed_grade.value_counts().to_dict())
-    # known periodic returns among STRONG/PLAUSIBLE events
+    # periodic returns among STRONG/PLAUSIBLE events, classified by the fit that gives the grade (revision 12;
+    # earlier revisions used the catalogue link, which counted 65 (graded through C/1924 R1 and others) as a
+    # periodic return and 1385 (graded through 12P itself) as not).  The reviewed grades keep the catalogue link.
     per = d["Previously linked comet"].fillna("").str.contains(r"^(?:probably )?(?:1P|109P|55P|12P|153P)|literature: (?:1P|109P|55P|12P|153P)", regex=True)
-    pev = set(d.loc[per, "Event ID"])
+    pev_link = set(d.loc[per, "Event ID"])
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import grades
+    gf = grades.graded_fits(ROOT)
+    pev_fit = {e for e, cs in gf.items() if any(re.match(r"^(?:1P|12P|55P|109P|153P)/", c) for c in cs)}
     out = []
     for col in ("rule_grade", "reviewed_grade"):
         for gr in ("STRONG", "PLAUSIBLE"):
             e = g.index[g[col] == gr]
+            pev = pev_fit if col == "rule_grade" else pev_link
             kn = [x for x in e if x in pev]
             dup = [x for x in e if x in DUPLICATES and g.loc[DUPLICATES[x], col] in ("STRONG", "PLAUSIBLE")]
             out.append(dict(grade_type=col, grade=gr, events=len(e), periodic_returns=len(kn), other=len(e) - len(kn),

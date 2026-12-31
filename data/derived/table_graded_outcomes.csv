@@ -22,7 +22,7 @@ F20,"1138-07-23 .. 1139-01-24 (guest star out of 奎 to 傳舍, 185 days)",dupli
 F21,Song huiyao '1123' and '1111' comets,comet of 1106 / comet of 1056 (misfiled),rejected (as separate comets),Data correction found in this project (SHY mis-era filings).,"E0408, E0431",WEAK,WEAK; PLAUSIBLE
 F22,'1600' Korean guest star in 尾,SN 1604 (Kepler's supernova),rejected (as a comet / new object),Data correction (KASI itself flags it).,E0637,NOT TESTED,NOT TESTED
 F23,1108 (Syriac 1 June; Ibn 'Idhari; Ibn al-Athir s.a. 501),uncatalogued comet?,plausible (speculative),Not found in the catalogues we could reach.,E0434,WEAK,WEAK
-F24,1474 Aug-Sep (Ibn Iyas),uncatalogued comet?,weak-to-plausible (single witness),Not found in the catalogues we could reach.,E0567,REJECTED,WEAK
+F24,1474 Aug-Sep (Ibn Iyas),uncatalogued comet?,weak-to-plausible (single witness),Not found in the catalogues we could reach.,E0567,NOT TESTED,WEAK
 F25,1460-02 / 1555-10 / 1618-03 (Vietnam 翼; Shanxi 昴->斗; Shandong 虛),no catalogue orbit fits,"weak-to-plausible (uncatalogued, speculative)",vietnam-037 is in Ho 1962 (No. 28) / Okazaki; the two gazetteer records not found in catalogues.,"E0559, E0606, E0643",WEAK; NO FIT; NOT TESTED,WEAK; NO FIT; NOT TESTED
 F26,"1737-07 (Gazetteer, 婁)",109P/Swift-Tuttle (1737 return),strong (known return),"Return already published (1737 Kegler observation; Yau, Yeomans & Weissman 1994); this Chinese record may add a position (unverified).",E0688,NOT TESTED,NOT TESTED
 F27,"1449-12 .. 1450-01 (C/1449 Y1, Toscanelli's comet)","C/1858 L1 (great Donati): impossible; C/1855 L1 (Donati 1855, period unknown): non-diagnostic",rejected (C/1858 L1); weak (C/1855 L1),E1449 is C/1449 Y1 (Toscanelli; orbit by Celoria).,E0550,WEAK,WEAK
