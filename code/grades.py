@@ -117,7 +117,7 @@ def strong_but_altitude(m, full_fit, pos=None):
     return _row_rule_grade(dict(m, _file="match-1600-1700.csv"),
                            {("match-1600-1700.csv", m.get("event_id", "")): full_fit.get((m["_file"], m.get("event_id", "")), set())},
                            pos, None, alt_override=True) == "STRONG"
-RANK = {"STRONG": 0, "PLAUSIBLE": 1, "WEAK": 2, "REJECTED": 3, "NO FIT": 4, "": 5}
+RANK = {"STRONG": 0, "PLAUSIBLE": 1, "WEAK": 2, "REJECTED": 3, "NO FIT": 4, "NOT TESTED": 5, "": 6}
 
 
 def _num(x, default=None):
@@ -142,6 +142,8 @@ def _expand_ids(s):
 
 def _row_rule_grade(m, full_fit, pos=None, altc=None, alt_override=False, orb=None):
     cl = m["classification"]
+    if cl == "UNMATCHED" and (_num(m.get("n_obs_total"), 0) == 0 or m.get("notes", "").startswith("not tested:")):
+        return "NOT TESTED"   # no observation was scanned (no position, year-only, visibility-only; revision 15)
     if cl == "UNMATCHED" or not m.get("comet"):
         return "NO FIT"
     if cl == "KNOWN-CONTRADICTED":
