@@ -1,0 +1,2 @@
+match_file,match_event,comet,return_n,T_best,T_range_fit,n_obs_ok,n_obs_total,window_fraction,classification,rule_grade_of_row
+match-500-699.csv,E500-45,"C/1743 X1 (Great comet, de Cheseaux)",3,+0676-10-15.00,+0676-09-27..+0676-11-18,5,5,1.36e-04,KNOWN-CONFIRMED,STRONG

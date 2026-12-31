@@ -1,13 +1,18 @@
-# STRONG events: decision records
+# STRONG events (rule grades): decision records
 
-One folder per event graded STRONG by the rule or by the original reviews (Table 2 of the paper). The 1106 event (E0431) was downgraded to PLAUSIBLE on 2026-12-30 as a reviewed exception (see its folder); four events are STRONG. `case.yaml` holds the observations as encoded by the fit that gives the grade, the tolerances, the fitted T interval, the rival orbits tested, the altitude result, the rule grade (mechanical rule alone) and the reviewed (published) grade, and the review decision with its reason. `rivals.csv` lists every comet tested by the era run for the event. Copies of the review scripts, their outputs and the review notes are in `review_sources/`.
+One folder per event graded STRONG by the rule of Section 4 (the paper's grades since revision 10): `case.yaml` (the match row(s) giving the grade, positional count, window fraction, rival comets of the sub-event, altitude result), `observations.csv` (the observations of the era run as recorded in the match file), `rivals.csv` (every match-file row of the sub-event) and README.md. Records of the original expert reviews are kept as annotations in `review_annotations/`; their verdicts are notes, not grades.
 
-| Event | Year | Attribution | Rule grade | Reviewed grade |
-|---|---|---|---|---|
-| [E0285](E0285_676/README.md) | 676 | C/1743 X1 (Great comet, de Cheseaux), n = 3 | STRONG | STRONG |
-| [E0431](E0431_1106/README.md) | 1106 | Kreutz sungrazer (orbit of C/1843 D1 used for the tests; also C/1882 R1-B, R1-C, C/1965 S1-A), n = 1 | WEAK | PLAUSIBLE |
-| [E0535](E0535_1402/README.md) | 1402 | C/1743 X1 (Great comet, de Cheseaux), n = 1 | WEAK | STRONG |
-| [E0575](E0575_1500/README.md) | 1500 | C/1861 J1 (Great comet), n = 1 | PLAUSIBLE | STRONG |
-| [E0638](E0638_1607/README.md) | 1607 | 1P/Halley, n = 5 | STRONG | STRONG |
+| Event | Year | Comet (return) | Observations satisfied | Window fraction | Literature link? | Review note |
+|---|---|---|---|---|---|---|
+| [E0110](E0110_141/README.md) | 141 | 1P/Halley (n = 24) | 5/5 | 7.82e-04 | yes | PLAUSIBLE |
+| [E0285](E0285_676/README.md) | 676 | C/1743 X1 (n = 3) | 5/5 | 1.36e-04 | yes | STRONG |
+| [E0286](E0286_677/README.md) | 677 | C/1743 X1 (n = 3) | 5/5 | 1.36e-04 | yes | PLAUSIBLE |
+| [E0412](E0412_1065/README.md) | 1065 | 1P/Halley (n = 12) | 5/5 | 3.66e-04 | yes | PLAUSIBLE |
+| [E0414](E0414_1066/README.md) | 1066 | 1P/Halley (n = 12) | 5/5 | 3.66e-04 | yes | PLAUSIBLE |
+| [E0491](E0491_1301/README.md) | 1301 | 1P/Halley (n = 9) | 4/6 | 0.00090 | yes | PLAUSIBLE |
+| [E0515](E0515_1366/README.md) | 1366 | 55P/Tempel-Tuttle (n = 19) | 6/6 | 0.00043 | yes | PLAUSIBLE |
+| [E0638](E0638_1607/README.md) | 1607 | 1P/Halley (n = 5) | 5/7 | 0.00086 | yes | STRONG |
 
-Rule grades for all events and records: data/derived/event_grades.csv (columns reviewed_grade, rule_grade) and data/derived/table_rule_vs_reviewed_records.csv; reviewed outcomes with both grades: data/derived/table_graded_outcomes.csv.
+Review annotations (original expert reviews of the formerly reviewed-STRONG events, and of 1106): [review_annotations/](review_annotations/README.md).
+
+Grades of all events and records: data/derived/event_grades.csv (grade = rule_grade; reviewed_grade is the review note) and data/derived/table_rule_vs_reviewed_records.csv.

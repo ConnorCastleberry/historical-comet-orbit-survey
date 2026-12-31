@@ -1,5 +1,5 @@
-ID,Event / date,Comet,Verdict,Status,Master event IDs,Rule grade (event),Reviewed grade (event)
-F01,"1402 Feb-Mar (Great Comet of 1402, C/1402 D1)","C/1743 X1 (de Cheseaux), return n=1",strong,"Previously published: Hiorter 1746, Olbers, Holetschek; Meyer & Kronk 2025 (back-integration, T ~1402-03-25). Independently confirmed here. (records/literature_known_ids.csv wrongly marks it 'disputed'.)",E0535,WEAK,STRONG
+ID,Event / date,Comet,Verdict,Status,Master event IDs,Grade (event),Review note grade (event)
+F01,"1402 Feb-Mar (Great Comet of 1402, C/1402 D1)","C/1743 X1 (de Cheseaux), return n=1",strong,"Previously published: Hiorter 1746, Olbers, Holetschek; Meyer & Kronk 2025 (back-integration, T ~1402-03-25). Independently confirmed here. (records/literature_known_ids.csv wrongly marks it 'disputed'.)",E0535,REJECTED,STRONG
 F02,676 Aug-Oct (C/676 P1),"C/1743 X1 (de Cheseaux), return n=3",strong,"Previously published: Meyer & Kronk 2025 (their favoured previous apparition, T 676-11-04).",E0285,STRONG,STRONG
 F03,1500 Apr-Jul (C/1500 H1),"C/1861 J1 (Tebbutt), return n=1",strong,"Previously published: Hasegawa & Nakano 1995 (PASJ 47, 699); Branham 2014 (RMxAA 50, 109; 'highly probable', P 361 yr). Confirmed.",E0575,PLAUSIBLE,STRONG
 F04,1110 May-Jul (C/1110 K1),"C/1861 J1 (Tebbutt), return n=2",plausible-to-strong (best current fit),"NEW (not proposed before, as far as we found). Competes with the published 273P/Pons-Gambart link (Kanda 1972; Hasegawa 1979, parabola from 3 rough positions).",E0435,NO FIT,PLAUSIBLE
@@ -22,7 +22,7 @@ F20,"1138-07-23 .. 1139-01-24 (guest star out of 奎 to 傳舍, 185 days)",dupli
 F21,Song huiyao '1123' and '1111' comets,comet of 1106 / comet of 1056 (misfiled),rejected (as separate comets),Data correction found in this project (SHY mis-era filings).,"E0408, E0431",WEAK,WEAK; PLAUSIBLE
 F22,'1600' Korean guest star in 尾,SN 1604 (Kepler's supernova),rejected (as a comet / new object),Data correction (KASI itself flags it).,E0637,NOT TESTED,NOT TESTED
 F23,1108 (Syriac 1 June; Ibn 'Idhari; Ibn al-Athir s.a. 501),uncatalogued comet?,plausible (speculative),Not found in the catalogues we could reach.,E0434,WEAK,WEAK
-F24,1474 Aug-Sep (Ibn Iyas),uncatalogued comet?,weak-to-plausible (single witness),Not found in the catalogues we could reach.,E0567,WEAK,WEAK
+F24,1474 Aug-Sep (Ibn Iyas),uncatalogued comet?,weak-to-plausible (single witness),Not found in the catalogues we could reach.,E0567,REJECTED,WEAK
 F25,1460-02 / 1555-10 / 1618-03 (Vietnam 翼; Shanxi 昴->斗; Shandong 虛),no catalogue orbit fits,"weak-to-plausible (uncatalogued, speculative)",vietnam-037 is in Ho 1962 (No. 28) / Okazaki; the two gazetteer records not found in catalogues.,"E0559, E0606, E0643",WEAK; NO FIT; NOT TESTED,WEAK; NO FIT; NOT TESTED
 F26,"1737-07 (Gazetteer, 婁)",109P/Swift-Tuttle (1737 return),strong (known return),"Return already published (1737 Kegler observation; Yau, Yeomans & Weissman 1994); this Chinese record may add a position (unverified).",E0688,NOT TESTED,NOT TESTED
 F27,"1449-12 .. 1450-01 (C/1449 Y1, Toscanelli's comet)","C/1858 L1 (great Donati): impossible; C/1855 L1 (Donati 1855, period unknown): non-diagnostic",rejected (C/1858 L1); weak (C/1855 L1),E1449 is C/1449 Y1 (Toscanelli; orbit by Celoria).,E0550,WEAK,WEAK
@@ -35,4 +35,4 @@ F33,~1071 / ~1112 / ~1141,C/1936 O1 Kaho-Kozik-Lis; C/1983 H1 IRAS-Araki-Alcock;
 F34,~602 / ~1402 / ~1609,C/1964 L1 Tomita-Gerber-Honda; C/1857 O1 Peters; C/1955 L1 Mrkos,weak (unidentified),-,,,
 F35,-237 / -203 / -156,C/1769 P1 (Messier),rejected / weak-plausible / weak,-237 is Halley's -239/-240 apparition.,"E0026, E0029, E0034",WEAK,WEAK
 F36,943-11 / 730-773,C/1965 S1-B (Kreutz); C/1931 P1 Ryves,weak / none,-,E0366,WEAK,WEAK
-F37,1661-02 / 1686-08 / 65-07 / 1304-12,C/1939 H1; C/1911 O1; C/1947 F1; C/1941 B1 or C/1955 L1,weak (needs altitude re-check),1661 is 153P (established); the others unpublished.,"E0088, E0493, E0657, E0675",PLAUSIBLE; WEAK,PLAUSIBLE; WEAK
+F37,1661-02 / 1686-08 / 65-07 / 1304-12,C/1939 H1; C/1911 O1; C/1947 F1; C/1941 B1 or C/1955 L1,weak (needs altitude re-check),1661 is 153P (established); the others unpublished.,"E0088, E0493, E0657, E0675",PLAUSIBLE; REJECTED; WEAK,PLAUSIBLE; WEAK

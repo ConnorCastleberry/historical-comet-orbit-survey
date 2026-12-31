@@ -1,0 +1,18 @@
+event: E0515
+year: 1366
+grade: STRONG
+records: "M01405, M01406, M01407, M01408, M01409, M01410"
+match_file: match-1300-1399.csv
+match_event: E1366b
+comet: "55P/Tempel-Tuttle"
+return_n: "19"
+T_best: "+1366-10-18.55"
+T_range_fit: "+1366-10-1..+1366-10-1"
+observations_satisfied: "6/6"
+non_positional_observations: "0"
+window_fraction: "0.00043"
+classification: KNOWN-CONFIRMED
+literature: "Kanda 1933; Schubart 1965; Yeomans 1981 Icarus 47, 492"
+other_comets_fitting_completely: "none"
+altitude: "altitude_credit.py: pass (E0515: pass 5/6 low=0 [1366-08-27:17 1366-10-25*:59 1366-10-25*:59 1366-10-26*:60 1366-10-27:50 1367-02-20:-14])"
+review_note: "PLAUSIBLE"

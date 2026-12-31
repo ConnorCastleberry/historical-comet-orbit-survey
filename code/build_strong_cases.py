@@ -1,5 +1,10 @@
-"""Decision records for the STRONG events (data/strong_cases/): the four STRONG events and the 1106 event,
-downgraded to PLAUSIBLE as a reviewed exception (code/grades.py: REVIEW_EXCEPTIONS).
+"""Decision records for the STRONG events (data/strong_cases/).
+
+Since revision 10 the paper's grades are the rule grades (code/grades.py: rule_grades).  One folder per
+rule-STRONG event is written to data/strong_cases/<event>_<year>/ from the match row that gives the grade
+(rule_main).  The records of the original expert reviews of 676, 1106, 1402, 1500 and 1607 (formerly the
+reviewed STRONG events) are kept as annotations in data/strong_cases/review_annotations/ (legacy_main);
+the review verdicts are notes, not grades.
 
 Run from the repository root:  python3 code/build_strong_cases.py   (after altitude_pre1500.py)
 
@@ -27,7 +32,8 @@ import grades  # noqa: E402
 
 ROOT = grades.ROOT
 D = os.path.join(ROOT, "data")
-OUT = os.path.join(D, "strong_cases")
+OUT = os.path.join(D, "strong_cases", "review_annotations")
+TOP = os.path.join(D, "strong_cases")
 SRC = "data/strong_cases/review_sources/"
 
 # observation tuple: (date, site lat/lon, constraint, date tolerance d, other limits, record ids / label)
@@ -182,7 +188,7 @@ def yq(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def main():
+def legacy_main():
     rec, ev = grades.rule_grades()
     pub = {}
     with open(os.path.join(D, "derived", "event_grades.csv"), encoding="utf-8") as f:
@@ -201,15 +207,14 @@ def main():
     with open(os.path.join(D, "comet_records_master.csv"), encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             records.setdefault(r["Event ID"], []).append(r)
-    index = ["# STRONG events: decision records", "",
-             "One folder per event graded STRONG by the rule or by the original reviews (Table 2 of the paper). The 1106 "
-             "event (E0431) was downgraded to PLAUSIBLE on 2026-12-30 as a reviewed exception (see its folder); four "
-             "events are STRONG. `case.yaml` holds the observations as encoded by the "
+    index = ["# Review annotations: the events graded STRONG by the original expert reviews", "",
+             "These records document the expert reviews of 676, 1106, 1402, 1500 and 1607. Since revision 10 the paper's "
+             "grade is the rule grade (column 'Rule grade'); the review verdict is a note. `case.yaml` holds the observations as encoded by the "
              "fit that gives the grade, the tolerances, the fitted T interval, the rival orbits tested, the altitude result, "
              "the rule grade (mechanical rule alone) and the reviewed (published) grade, and the review decision with its "
              "reason. `rivals.csv` lists every comet tested by the era run for the event. Copies of the review scripts, their "
-             "outputs and the review notes are in `review_sources/`.", "",
-             "| Event | Year | Attribution | Rule grade | Reviewed grade |", "|---|---|---|---|---|"]
+             "outputs and the review notes are in `../review_sources/`.", "",
+             "| Event | Year | Attribution | Rule grade (paper grade) | Review verdict (note) |", "|---|---|---|---|---|"]
     for c in CASES:
         e = c["event"]
         d = os.path.join(OUT, f"{e}_{c['year']}")
@@ -231,7 +236,7 @@ def main():
                         "window_fraction", "peak_mag", "classification"])
             w.writerows(rv)
         rr = []
-        rp = os.path.join(OUT, "rivals_review_encoding.csv")
+        rp = os.path.join(TOP, "rivals_review_encoding.csv")
         if os.path.exists(rp):
             with open(rp, encoding="utf-8") as f:
                 rr = [r for r in csv.DictReader(f) if r["event"].startswith(e)]
@@ -291,6 +296,107 @@ def main():
               "data/derived/table_graded_outcomes.csv."]
     open(os.path.join(OUT, "README.md"), "w", encoding="utf-8").write("\n".join(index) + "\n")
     print("\n".join(index))
+
+
+def rule_main():
+    """One folder per rule-STRONG event, from the match row(s) graded STRONG."""
+    rows = grades.load_match_rows()
+    ff = grades.full_fits(rows)
+    pos, altc, orb = grades.positional_counts(), grades.altitude_credit(), grades.orbit_contradictions()
+    rec, ev = grades.rule_grades()
+    src2 = {}
+    records = {}
+    with open(os.path.join(D, "comet_records_master.csv"), encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            src2[r["Source file + original id"].split(" : ")[-1].strip()] = r["Event ID"]
+            records.setdefault(r["Event ID"], []).append(r)
+    years = {}
+    with open(os.path.join(D, "derived", "event_grades.csv"), encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            years[r["Event ID"]] = (float(r["First year (number)"] or "nan"), r["reviewed_grade"])
+    altrows = {}
+    if os.path.exists(grades.ALTCREDIT):
+        with open(grades.ALTCREDIT, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                altrows[(r["file"], r["event_id"], r["comet"], r["T_best"])] = r
+    ann = {n.split("_")[0]: n for n in os.listdir(OUT) if n.startswith("E")}
+    best = {}
+    for m in rows:
+        if grades._row_rule_grade(m, ff, pos, altc, orb=orb) != "STRONG":
+            continue
+        ids = grades._expand_ids(m.get("record_ids", "")) or [i for i in m.get("record_ids", "").replace(";", ",").split(",") if i.strip()]
+        for e in {src2.get(i.strip()) for i in ids} - {None}:
+            if ev.get(e) == "STRONG":
+                best.setdefault(e, []).append(m)
+    index = ["# STRONG events (rule grades): decision records", "",
+             "One folder per event graded STRONG by the rule of Section 4 (the paper's grades since revision 10): "
+             "`case.yaml` (the match row(s) giving the grade, positional count, window fraction, rival comets of the "
+             "sub-event, altitude result), `observations.csv` (the observations of the era run as recorded in the match "
+             "file), `rivals.csv` (every match-file row of the sub-event) and README.md. Records of the original expert "
+             "reviews are kept as annotations in `review_annotations/`; their verdicts are notes, not grades.", "",
+             "| Event | Year | Comet (return) | Observations satisfied | Window fraction | Literature link? | Review note |",
+             "|---|---|---|---|---|---|---|"]
+    for e in sorted(best, key=lambda x: years[x][0]):
+        ms = sorted(best[e], key=lambda m: (-float(m["n_obs_ok"] or 0), float(m["window_fraction"] or 1)))
+        m = ms[0]
+        yr = int(round(years[e][0] - 0.5)) if years[e][0] > 0 else int(years[e][0])
+        d = os.path.join(TOP, f"{e}_{yr}")
+        os.makedirs(d, exist_ok=True)
+        sub = [x for x in rows if x["_file"] == m["_file"] and x["event_id"] == m["event_id"]]
+        with open(os.path.join(d, "rivals.csv"), "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["match_file", "match_event", "comet", "return_n", "T_best", "T_range_fit", "n_obs_ok", "n_obs_total",
+                        "window_fraction", "classification", "rule_grade_of_row"])
+            for x in sub:
+                w.writerow([x["_file"], x["event_id"], x["comet"], x["return_n"], x["T_best"], x.get("T_range_fit", ""),
+                            x["n_obs_ok"], x["n_obs_total"], x["window_fraction"], x["classification"],
+                            grades._row_rule_grade(x, ff, pos, altc, orb=orb)])
+        obs = [o.strip() for o in m["positions_used"].replace(";", "|").split("|") if o.strip()]
+        with open(os.path.join(d, "observations.csv"), "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["observation (as recorded in the match file)"])
+            w.writerows([[o] for o in obs])
+        nonpos = pos.get((m["_file"], m["event_id"]))
+        a = altrows.get((m["_file"], m["event_id"], m["comet"], m["T_best"]))
+        alt = ("era run with altitude filter" if m["_file"] in grades.ALT_CHECKED_FILES else
+               (f"altitude_credit.py: {a['result']} ({a['detail'][:200]})" if a else "altitude stated in the match notes"))
+        others = sorted(ff.get((m["_file"], m["event_id"]), set()) - {m["comet"].split(" (")[0]})
+        known = "yes (" + m.get("literature_ref", "")[:80] + ")" if m["classification"] == "KNOWN-CONFIRMED" else "no"
+        note = years[e][1] + (f"; review record: review_annotations/{ann[e]}/" if e in ann else "")
+        recs = records.get(e, [])
+        y = [f"event: {e}", f"year: {yr}", f"grade: STRONG", f"records: {yq(', '.join(r['Master ID'] for r in recs))}",
+             f"match_file: {m['_file']}", f"match_event: {m['event_id']}", f"comet: {yq(m['comet'])}",
+             f"return_n: {yq(m['return_n'])}", f"T_best: {yq(m['T_best'])}", f"T_range_fit: {yq(m.get('T_range_fit', ''))}",
+             f"observations_satisfied: {yq(m['n_obs_ok'] + '/' + m['n_obs_total'])}",
+             f"non_positional_observations: {yq('' if nonpos is None else nonpos)}",
+             f"window_fraction: {yq(m['window_fraction'])}", f"classification: {m['classification']}",
+             f"literature: {yq(m.get('literature_ref', ''))}",
+             f"other_comets_fitting_completely: {yq(', '.join(others) or 'none')}", f"altitude: {yq(alt)}",
+             f"review_note: {yq(note)}"]
+        open(os.path.join(d, "case.yaml"), "w", encoding="utf-8").write("\n".join(y) + "\n")
+        md = [f"# {e} ({yr}): {m['comet']}, return n = {m['return_n']}", "",
+              f"**Grade:** STRONG (rule). **Review note:** {note}.", "",
+              f"**Fit.** {m['_file']} {m['event_id']}: {m['n_obs_ok']}/{m['n_obs_total']} observations satisfied at T {m['T_best']}; "
+              f"window fraction {m['window_fraction']}; classification {m['classification']}; other comets fitting completely: "
+              f"{', '.join(others) or 'none'}.", "", f"**Altitude.** {alt}.", "",
+              f"**Literature.** {m.get('literature_ref', '') or 'none'}.", "",
+              f"**Records ({len(recs)}).** " + ", ".join(r["Master ID"] for r in recs), "",
+              "**Observations** (observations.csv): " + " | ".join(obs), "",
+              f"All rows of the sub-event with their rule grades: rivals.csv ({len(sub)} rows).", ""]
+        open(os.path.join(d, "README.md"), "w", encoding="utf-8").write("\n".join(md))
+        index.append(f"| [{e}]({e}_{yr}/README.md) | {yr} | {m['comet'].split(' (')[0]} (n = {m['return_n']}) | "
+                     f"{m['n_obs_ok']}/{m['n_obs_total']} | {m['window_fraction']} | {known.split(' (')[0]} | {years[e][1]} |")
+    index += ["", "Review annotations (original expert reviews of the formerly reviewed-STRONG events, and of 1106): "
+              "[review_annotations/](review_annotations/README.md).", "",
+              "Grades of all events and records: data/derived/event_grades.csv (grade = rule_grade; reviewed_grade is the "
+              "review note) and data/derived/table_rule_vs_reviewed_records.csv."]
+    open(os.path.join(TOP, "README.md"), "w", encoding="utf-8").write("\n".join(index) + "\n")
+    print("\n".join(index))
+
+
+def main():
+    legacy_main()
+    rule_main()
 
 
 if __name__ == "__main__":

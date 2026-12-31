@@ -1,0 +1,2 @@
+match_file,match_event,comet,return_n,T_best,T_range_fit,n_obs_ok,n_obs_total,window_fraction,classification,rule_grade_of_row
+match-1300-1399.csv,E1301,1P/Halley,9,+1301-10-24.77,+1301-10-2..+1301-10-2,4,6,0.00090,KNOWN-CONFIRMED,STRONG

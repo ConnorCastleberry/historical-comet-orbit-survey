@@ -1,6 +1,5 @@
-date,site,constraint,date_tolerance_days,other_limits,record / label
-0676-08-15,Rome 41.9N 12.5E,"dawn, east (sky=dawn_east)",15,m < 3.5,"west-065: Aug 676, east, very bright"
-0676-09-04,Chang'an 34.3N 108.9E,"mansion Jing (井), +-3 deg",0,m < 4,cn-tang-013: at Dongjing pointing to Beihe
-0676-08-25,Gyeongju 35.8N 129.2E,"asterism Beihe (北河), radius + 8 deg",15,m < 4,korea-japan-044: between Beihe and Jishui
-0676-10-01,Chang'an,"asterism Wenchang (文昌), radius + 12 deg",12,m < 4,"cn-tang-013: moved NE, swept Zhongtai toward Wenchang"
-0676-10-30,Chang'an,"date only (last seen, 58 d)",0,m < 5.5,cn-tang-013: last seen about 10-31
+observation (as recorded in the match file)
+東 dawn Aug
+北河/積水
+井 09-04
+NE to 三台/文昌

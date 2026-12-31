@@ -74,6 +74,19 @@ ALT_CHECKED_FILES = {"match-1500-1599.csv", "match-1600-1700.csv", "match-fixdat
 THRESH = {"npos": 3, "wf": 1e-3, "rivals": 2}   # thresholds of the rule (Section 4); varied in threshold_sensitivity.py
 POSCOUNTS = os.path.join(ROOT, "data", "derived", "positional_counts.csv")
 ALTCREDIT = os.path.join(ROOT, "data", "derived", "altitude_credit.csv")
+ORBITCHECK = os.path.join(ROOT, "data", "derived", "row_orbit_check.csv")
+
+
+def orbit_contradictions(path=ORBITCHECK):
+    """Match rows whose comet contradicts the published orbit of the historical comet by more than
+    45 deg in pole or perihelion direction (code/published_orbits.py: row_checks); graded REJECTED."""
+    out = set()
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["verdict"] == "CONTRADICTED":
+                    out.add((r["file"], r["event_id"], r["comet"], r["return_n"], r["T_best"]))
+    return out
 
 
 def positional_counts(path=POSCOUNTS):
@@ -127,11 +140,13 @@ def _expand_ids(s):
     return out
 
 
-def _row_rule_grade(m, full_fit, pos=None, altc=None, alt_override=False):
+def _row_rule_grade(m, full_fit, pos=None, altc=None, alt_override=False, orb=None):
     cl = m["classification"]
     if cl == "UNMATCHED" or not m.get("comet"):
         return "NO FIT"
     if cl == "KNOWN-CONTRADICTED":
+        return "REJECTED"
+    if orb and (m["_file"], m.get("event_id", ""), m.get("comet", ""), m.get("return_n", ""), m.get("T_best", "")) in orb:
         return "REJECTED"
     n_ok = _num(m.get("n_obs_ok"), 0)
     notes = m.get("notes", "")
@@ -183,9 +198,10 @@ def rule_grades(root=ROOT, fixed=True):
     full_fit = full_fits(rows)
     pos = positional_counts() if fixed else None
     altc = altitude_credit() if fixed else None
+    orb = orbit_contradictions() if fixed else None
     by_src = defaultdict(list)
     for m in rows:
-        g = _row_rule_grade(m, full_fit, pos, altc)
+        g = _row_rule_grade(m, full_fit, pos, altc, orb=orb)
         for i in _expand_ids(m.get("record_ids", "")) or [i for i in re.split(r"[;,|\s]+", m.get("record_ids", "")) if i]:
             by_src[i].append(g)
     rec, ev, rec_ev = {}, {}, {}

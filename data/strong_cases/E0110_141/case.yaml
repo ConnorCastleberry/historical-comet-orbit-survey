@@ -1,0 +1,18 @@
+event: E0110
+year: 141
+grade: STRONG
+records: "M00210, M00211"
+match_file: match-100-299.csv
+match_event: E13
+comet: "1P/Halley"
+return_n: "24"
+T_best: "+0141-03-22.38"
+T_range_fit: "141-03-19..141-03-24"
+observations_satisfied: "5/5"
+non_positional_observations: "0"
+window_fraction: "7.82e-04"
+classification: KNOWN-CONFIRMED
+literature: "1P/Halley T=141-03-22"
+other_comets_fitting_completely: "none"
+altitude: "altitude_credit.py: pass (E0110: pass 1/1 low=0 [0141-03-27*:12])"
+review_note: "PLAUSIBLE"

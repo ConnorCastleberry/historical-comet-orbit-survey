@@ -18,6 +18,16 @@ print("altitude rule: events",DOWN,"records PLAUSIBLE -> WEAK:",int(md.sum())); 
 from grades import apply_review_exceptions, REVIEW_EXCEPTIONS
 d["sc"]=apply_review_exceptions(d["Event ID"].tolist(),d["sc"].tolist())
 print("review exceptions:",REVIEW_EXCEPTIONS)
+# Revision 10 (decision 2026-12-31): the paper's grade is the rule grade (code/grades.py: rule_grades, with the
+# positional counts, the altitude credit and the published-orbit contradictions).  The grade after expert review
+# is kept as a note (column review_grade).  Non-comet reclassifications (SN 1604, SN 1181 duplicate) are data
+# corrections and stay REJECTED.
+from grades import rule_grades
+RREC,REV=rule_grades()
+d["review_grade"]=d["sc"]
+nc=(d["Strict classification"]=="NOT A COMET (SN 1604)")|(d["Master ID"]=="M01166")
+d["sc"]=d["Master ID"].map(RREC).fillna("NOT TESTED")
+d.loc[nc,"sc"]="REJECTED"
 order=["STRONG","PLAUSIBLE","WEAK","NO FIT","REJECTED","NOT TESTED"]
 bins=[-2000,-100,300,700,1000,1200,1400,1600,1900]
 labs=["before 100 BC","100 BC-AD 300","300-700","700-1000","1000-1200","1200-1400","1400-1600","after 1600"]
@@ -105,24 +115,25 @@ f.loc[f["ID"]=="F08","Verdict"]="weak (plausible on review; dark-sky altitude ru
 ev=x.parse("Events"); ev["sc"]=ev["Strict classification"].fillna("NOT TESTED").str.split(" ").str[0].replace({"NO":"NO FIT","NOT":"NOT TESTED"})
 ev.loc[ev["Event ID"].isin(DOWN)&(ev["sc"]=="PLAUSIBLE"),"sc"]="WEAK"
 ev["sc"]=apply_review_exceptions(ev["Event ID"].tolist(),ev["sc"].tolist())
-print(ev["sc"].value_counts())
+print("review grades (notes):",ev["sc"].value_counts().to_dict())
 # rule grade (mechanical rule of Section 4 + altitude rule, no review verdicts) next to the published (reviewed) grade
-from grades import rule_grades
-RREC,REV=rule_grades()
 ev["rule_grade"]=ev["Event ID"].map(REV).fillna("NOT TESTED")
-ev[["Event ID","First year (number)","sc","rule_grade"]].rename(columns={"sc":"reviewed_grade"}).to_csv(TAB+"event_grades.csv",index=False)
+ev["grade"]=ev["rule_grade"]
+_ncev=set(d.loc[nc,"Event ID"])-set(d.loc[~nc,"Event ID"])   # events consisting only of non-comet records (SN 1604)
+ev.loc[ev["Event ID"].isin(_ncev),"grade"]="REJECTED"; print("non-comet events:",sorted(_ncev))
+print("event grades (paper = rule):",ev["grade"].value_counts().to_dict())
+ev[["Event ID","First year (number)","grade","rule_grade","sc"]].rename(columns={"sc":"reviewed_grade"}).to_csv(TAB+"event_grades.csv",index=False)
 print("events, reviewed (rows) vs rule (columns):"); print(pd.crosstab(ev["sc"],ev["rule_grade"]))
-d["rule_grade"]=d["Master ID"].map(RREC)
-print("records, reviewed vs rule:"); print(pd.crosstab(d["sc"],d["rule_grade"]))
-pd.crosstab(d["sc"],d["rule_grade"]).to_csv(TAB+"table_rule_vs_reviewed_records.csv")
+print("records, review note (rows) vs paper grade (columns):"); print(pd.crosstab(d["review_grade"],d["sc"]))
+pd.crosstab(d["review_grade"],d["sc"]).to_csv(TAB+"table_rule_vs_reviewed_records.csv")
 gmap=dict(zip(ev["Event ID"],ev["sc"]))
 def grades_of(ids,mp):
     out=[mp.get(e.strip(),"NOT TESTED") for e in str(ids).split(",") if e.strip().startswith("E")]
     return "; ".join(dict.fromkeys(o for o in out if o))
 fx=x.parse("Findings")[["ID","Master event IDs"]]
 f=f.merge(fx,on="ID",how="left")
-f["Rule grade (event)"]=f["Master event IDs"].apply(lambda s: grades_of(s,REV))
-f["Reviewed grade (event)"]=f["Master event IDs"].apply(lambda s: grades_of(s,gmap))
+f["Grade (event)"]=f["Master event IDs"].apply(lambda s: grades_of(s,REV))
+f["Review note grade (event)"]=f["Master event IDs"].apply(lambda s: grades_of(s,gmap))
 f.to_csv(TAB+"table_graded_outcomes.csv",index=False)
 
 # Fig. 3: placebo (false-alarm) calibration, written by code/placebo_null.py

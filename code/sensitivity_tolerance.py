@@ -51,28 +51,41 @@ VARIANTS = [("baseline", {}),
 
 
 def graded_fits():
-    """(event, grade, comet, n, T, source) for every STRONG/PLAUSIBLE event."""
-    import pandas as pd
-    recs = U.load_records()
-    by_ev = {}
-    for r in recs:
-        by_ev.setdefault(r["event"], []).append(r)
-    ev = pd.read_excel(os.path.join(U.DATA, "comet_records_master.xlsx"), "Events")
-    sel = ev[ev["Strict classification"].astype(str).str.match("STRONG|PLAUSIBLE")]
+    """(event, grade, year, comet, n, T, source) for every STRONG/PLAUSIBLE event under the rule grades
+    (the paper's grades since revision 10): the match row that gives the event its grade (most
+    observations satisfied, then smallest window fraction)."""
+    import grades as G
+    rows = G.load_match_rows()
+    ff = G.full_fits(rows)
+    pos, altc, orb = G.positional_counts(), G.altitude_credit(), G.orbit_contradictions()
+    _, ev = G.rule_grades()
+    src2, year = {}, {}
+    with open(os.path.join(U.DATA, "comet_records_master.csv"), encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            src2[r["Source file + original id"].split(" : ")[-1].strip()] = r["Event ID"]
+    with open(os.path.join(U.DATA, "derived", "event_grades.csv"), encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            year[r["Event ID"]] = float(r["First year (number)"] or "nan")
+    best = {}
+    for m in rows:
+        g = G._row_rule_grade(m, ff, pos, altc, orb=orb)
+        if g not in ("STRONG", "PLAUSIBLE") or not m.get("T_best"):
+            continue
+        ids = G._expand_ids(m.get("record_ids", "")) or [i for i in re.split(r"[;,|\s]+", m.get("record_ids", "")) if i]
+        for e in {src2.get(i) for i in ids} - {None}:
+            if ev.get(e) != g:
+                continue
+            key = (-float(m["n_obs_ok"] or 0), float(m["window_fraction"] or 1))
+            if e not in best or key < best[e][0]:
+                best[e] = (key, m)
     out = []
-    for _, e in sel.iterrows():
-        eid, grade = e["Event ID"], str(e["Strict classification"])
-        rr = [r for r in by_ev.get(eid, []) if r["strict"] and r["strict"].split(" ")[0] == grade.split(" ")[0]]
-        bases = [r["basis"] for r in rr]
-        basis = max(set(bases), key=bases.count) if bases else ""
-        fm = re.match(r"lead verdict (F\d+)", basis)
-        src = None
-        if fm and fm.group(1) in A.REVIEW:
-            comet, n, T = A.REVIEW[fm.group(1)]
-            src = (comet, n, T or A.F05_T.get(eid), f"review {fm.group(1)}")
-        elif not fm:
-            src = A.match_row(basis)
-        out.append((eid, grade, e["First year (number)"]) + (src if src else (None, None, None, basis[:40])))
+    for e in sorted(best):
+        m = best[e][1]
+        try:
+            n = int(m["return_n"])
+        except ValueError:
+            n = None
+        out.append((e, ev[e], year.get(e), m["comet"], n, m["T_best"].lstrip("+"), f"{m['_file']} {m['event_id']}"))
     return out
 
 

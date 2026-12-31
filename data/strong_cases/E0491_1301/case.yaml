@@ -1,0 +1,18 @@
+event: E0491
+year: 1301
+grade: STRONG
+records: "M01333, M01334, M01335, M01336, M01337, M01338, M01339"
+match_file: match-1300-1399.csv
+match_event: E1301
+comet: "1P/Halley"
+return_n: "9"
+T_best: "+1301-10-24.77"
+T_range_fit: "+1301-10-2..+1301-10-2"
+observations_satisfied: "4/6"
+non_positional_observations: "0"
+window_fraction: "0.00090"
+classification: KNOWN-CONFIRMED
+literature: "Yeomans & Kiang 1981 MNRAS 197, 633; Kronk 1999"
+other_comets_fitting_completely: "none"
+altitude: "altitude_credit.py: pass (E0491: pass 5/5 low=0 [1301-09-14*:69 1301-09-16*:66 1301-09-18*:58 1301-10-01*:28 1301-10-09*:21])"
+review_note: "PLAUSIBLE"

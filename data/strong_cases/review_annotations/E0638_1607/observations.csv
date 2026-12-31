@@ -1,0 +1,8 @@
+date,site,constraint,date_tolerance_days,other_limits,record / label
+1607-09-14,Seoul 37.57N 126.98E,"asterism Santai (三台), radius + 12 deg",7,m < 4,"Korea, 7th month: Santai -> pole -> Langwei"
+1607-09-21,Beijing 39.9N 116.4E,mansion Jing (井),0,m < 4,Ming 09-21 Dongjing
+1607-09-29,Seoul,"dusk, west (direction only)",0,m < 4,Korea 09-29 NW at dusk
+1607-10-04,Seoul,"circle RA 240, Dec +5, radius 16 deg at 20 h (Tianshi west wall)",0,m < 4,Korea 10-04 Tianshi west wall
+1607-10-12,Beijing,mansion Fang (房) du 5 +- 6,0,m < 4,Ming 10-12 Fang -> Xin
+1607-10-24,Seoul,"circle RA 240, Dec +5, radius 16 deg at 20 h (Tianshi west wall, first star)",0,m < 4,Korea 10-24 (star ambiguous)
+1607-10-26,Beijing,"dawn, east (direction only)",0,m < 4,Manchu 10-26 east

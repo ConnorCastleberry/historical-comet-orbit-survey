@@ -1,8 +1,8 @@
 variant,STRONG,PLAUSIBLE,WEAK,NO_FIT,REJECTED
-baseline,8,21,340,248,3
-positions >= 2,9,93,267,248,3
-positions >= 4,5,9,355,248,3
-window fraction <= 1e-2,11,18,340,248,3
-window fraction <= 1e-4,0,29,340,248,3
-rivals <= 0,8,21,340,248,3
-rivals <= 5,8,21,340,248,3
+baseline,8,18,334,248,12
+positions >= 2,9,86,265,248,12
+positions >= 4,5,7,348,248,12
+window fraction <= 1e-2,11,15,334,248,12
+window fraction <= 1e-4,0,26,334,248,12
+rivals <= 0,8,18,334,248,12
+rivals <= 5,8,18,334,248,12

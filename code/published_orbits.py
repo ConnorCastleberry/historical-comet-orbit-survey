@@ -149,5 +149,52 @@ def main():
           sorted(e for e, v in ev.items() if all(v) and (IDS.get(e) or ("x",))[0]))
 
 
+# match-file sub-events of comets with a published (SBDB) orbit: every row is checked (row_checks)
+ROW_EVENTS = {("match-1300-1399.csv", "E1304a"): "C/1304 C1", ("match-1300-1399.csv", "E1304b"): "C/1304 Y1",
+              ("match-1400-1499.csv", "E1402"): "C/1402 D1", ("match-fixdates.csv", "FD-1402"): "C/1402 D1",
+              ("match-1400-1499.csv", "E1449"): "C/1449 Y1", ("match-1400-1499.csv", "E1468"): "C/1468 S1",
+              ("match-1400-1499.csv", "E1500"): "C/1500 H1", ("match-1500-1599.csv", "E1500"): "C/1500 H1",
+              ("match-1500-1599.csv", "E1596"): "C/1596 N1", ("match-1600-1700.csv", "E1618a"): "C/1618 W1",
+              ("match-1600-1700.csv", "E1618b"): "C/1618 W1", ("match-1600-1700.csv", "E1661"): "C/1661 C1",
+              ("match-1600-1700.csv", "E1665"): "C/1665 F1", ("match-1600-1700.csv", "E1677"): "C/1677 H1",
+              ("match-1600-1700.csv", "E1686"): "C/1686 R1"}
+
+
+def row_checks():
+    """Pole and perihelion-direction angles between the comet of every match row of ROW_EVENTS (at the
+    row's return) and the published orbit; rows above LIMIT are CONTRADICTED and are graded REJECTED
+    by grades.rule_grades.  Output: data/derived/row_orbit_check.csv"""
+    RET = returns()
+    out = []
+    for (fn, ev), desig in ROW_EVENTS.items():
+        P = published(desig)
+        a = vec(P["i"], P["om"], P["w"])
+        for m in csv.DictReader(open(os.path.join(D, "matches", fn), encoding="utf-8")):
+            if m["event_id"] != ev or not m["comet"].strip():
+                continue
+            base = m["comet"].split(" (")[0].strip()
+            cand = RET.get(base) or RET.get(base.rsplit("-", 1)[0]) or []
+            try:
+                n = int(m["return_n"])
+            except ValueError:
+                n = None
+            r = [x for x in cand if x["n"] == n] or cand
+            if not r:
+                continue
+            r = r[0] if n is not None else min(r, key=lambda x: abs(x["yr"] - float(m["T_best"].lstrip("+")[:5] or 0)))
+            b = vec(r["i"], r["om"], r["w"])
+            dp, dq = ang(a[0], b[0]), ang(a[1], b[1])
+            out.append(dict(file=fn, event_id=ev, comet=m["comet"], return_n=m["return_n"], T_best=m["T_best"],
+                            n_obs=f"{m['n_obs_ok']}/{m['n_obs_total']}", published_orbit=desig, pole_angle=round(dp, 1),
+                            perihelion_angle=round(dq, 1), verdict="CONTRADICTED" if max(dp, dq) > LIMIT else "consistent"))
+    with open(os.path.join(D, "derived", "row_orbit_check.csv"), "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, list(out[0]))
+        w.writeheader()
+        w.writerows(out)
+    for r in out:
+        print(r["event_id"], r["comet"][:22], r["return_n"], r["n_obs"], r["pole_angle"], r["perihelion_angle"], r["verdict"])
+
+
 if __name__ == "__main__":
     main()
+    row_checks()

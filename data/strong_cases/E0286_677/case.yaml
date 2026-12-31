@@ -1,0 +1,18 @@
+event: E0286
+year: 677
+grade: STRONG
+records: "M00604"
+match_file: match-500-699.csv
+match_event: E500-45
+comet: "C/1743 X1 (Great comet, de Cheseaux)"
+return_n: "3"
+T_best: "+0676-10-15.00"
+T_range_fit: "+0676-09-27..+0676-11-18"
+observations_satisfied: "5/5"
+non_positional_observations: "2"
+window_fraction: "1.36e-04"
+classification: KNOWN-CONFIRMED
+literature: "C/1743 X1 candidate 676 (Meyer & Kronk 2025, T~676-11-04); Kreutz suspect 676"
+other_comets_fitting_completely: "none"
+altitude: "altitude_credit.py: pass (E0285: pass 4/4 low=0 [0676-08-15:50 0676-08-15*:53 0676-09-04*:49 0676-09-15:50] ; E0286: pass 1/1 low=0 [0677-08-28:15])"
+review_note: "PLAUSIBLE"

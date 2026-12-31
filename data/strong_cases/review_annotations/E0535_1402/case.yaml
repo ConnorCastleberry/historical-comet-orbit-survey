@@ -23,7 +23,7 @@ altitude_review: "review: 56, 26, 10, 12 deg on the first four sightings and 3 d
 altitude_uniform_rule: "pass at T 1402-03-22.5 (C/1743 X1 (Great comet, de Cheseaux)): dark altitude >= 10 deg on 5/6 dated sightings; per sighting [1402-01-17:56 1402-02-15:43 1402-02-20*:26 1402-03-08:12 1402-03-15:19 1402-03-19:-4]"
 review_record: "orbits/historic_leads.md (section 3, C/1743 X1 n=1); Table 3 no. 1 (Findings F01)"
 review_script: "data/strong_cases/review_sources/orbits_code_historic_events.py (de_cheseaux_1402); output data/strong_cases/review_sources/orbits_historic_events.out"
-rule_grade: WEAK
+rule_grade: REJECTED
 reviewed_grade: STRONG
 decision: "STRONG by review (rule grade WEAK)"
 reason: "One positional observation (Kui) and four dated directional, daylight or date-only sightings; the rule requires three positional observations. The review tested de Cheseaux's comet record by record (the era run had not included it), found all five sightings satisfied in a 7-d interval of a 354-yr window at z = 0.06 from the N-body prediction, and an independent agreement with the literature T (Meyer and Kronk 2025, T 1402 Mar 25). The attribution therefore replaces the mechanical match (C/1911 O1)."

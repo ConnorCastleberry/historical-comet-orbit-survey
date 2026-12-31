@@ -1,0 +1,18 @@
+event: E0414
+year: 1066
+grade: STRONG
+records: "M01010, M01011, M01012, M01013, M01014, M01015, M01016, M01017, M01018, M01019, M01020, M01021, M01022, M01023, M01024, M01025, M01026, M01027, M01028, M01029, M01030, M01031"
+match_file: match-1000-1099.csv
+match_event: E1000-32
+comet: "1P/Halley"
+return_n: "12"
+T_best: "+1066-03-22.87"
+T_range_fit: "+1066-03-22.62..+1066-03-23.62"
+observations_satisfied: "5/5"
+non_positional_observations: "1"
+window_fraction: "3.66e-04"
+classification: KNOWN-CONFIRMED
+literature: "Yeomans & Kiang 1981; T 1066-03-20.9 (established); literature_known_ids.csv"
+other_comets_fitting_completely: "none"
+altitude: "altitude_credit.py: pass (E0412: no dated sighting 0/0 low=0 [] ; E0414: pass 11/12 low=0 [1066-03-31*:13 1066-04-02*:14 1066-04-02*:14 1066-04-03*:14 1066-04-04:19 1066-04-13:11 1066-04-15:52 1066-04-16:41 1066-04-20:11 1066-)"
+review_note: "PLAUSIBLE"
