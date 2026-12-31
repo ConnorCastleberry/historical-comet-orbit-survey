@@ -1,0 +1,14 @@
+"""N-body passages of 1P, 109P, 55P, 12P back to 990 AD (no NG forces). Output JSON to /tmp/m10/periodic.json"""
+import sys, json, time
+sys.path.insert(0, '/mnt/project-files/comets/orbits/code')
+import os; os.chdir('/mnt/project-files/comets/orbits/code')
+import match, nbody, astro
+out = {}
+for name in ["1P/Halley", "109P/Swift-Tuttle", "55P/Tempel-Tuttle", "12P/Pons-Brooks"]:
+    t0 = time.time()
+    c = match.load_comet(name)
+    el = dict(q=c["q"], e=c["e"], i=c["i"], om=c["om"], w=c["w"], tp=c["tp"], epoch=c.get("epoch") or c["tp"])
+    res = nbody.integrate_back(el, astro.parse_date("0990-01-01"), max_passages=40)[0]
+    out[name] = [dict(p, Tstr=astro.fmt_jd(p["T"], True)) for p in res]
+    print(name, round(time.time() - t0), "s", [p["Tstr"] for p in out[name] if p["T"] < astro.parse_date("1110-01-01")], flush=True)
+json.dump(out, open('/tmp/m10/periodic.json', 'w'), indent=1)

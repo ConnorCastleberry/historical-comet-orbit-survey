@@ -188,7 +188,7 @@ def main():
         eid, grade = e["Event ID"], str(e["Strict classification"])
         rr = [r for r in by_ev.get(eid, []) if r["strict"] and r["strict"].split(" ")[0] == grade.split(" ")[0]]
         bases = [r["basis"] for r in rr]
-        basis = max(set(bases), key=bases.count) if bases else ""
+        basis = max(sorted(set(bases)), key=bases.count) if bases else ""  # deterministic on ties
         fm = re.match(r"lead verdict (F\d+)", basis)
         src = None
         if fm and fm.group(1) in REVIEW:

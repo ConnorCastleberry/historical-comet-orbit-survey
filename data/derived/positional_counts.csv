@@ -1,0 +1,40 @@
+file,event_id,n_obs_encoded,n_positions,non_positional,year
+match-100-299.csv,E06,3,2,dusk west (direction),117
+match-100-299.csv,E13,5,5,,141
+match-100-299.csv,E36,5,4,dawn east (direction),218
+match-100-299.csv,E40,3,2,dawn east (direction),236
+match-1000-1099.csv,E1000-20,3,1,dawn E; Korea months in E (directions/dates),1041
+match-1000-1099.csv,E1000-32,5,4,dusk W (direction),1066
+match-1000-1099.csv,E1000-38,3,1,tail direction; duration,1075
+match-1000-1099.csv,E1000-40,5,5,,1080
+match-100bc-99.csv,E14,5,4,W at dusk (direction),-11
+match-100bc-99.csv,E29,4,4,,65
+match-100bc-99.csv,E30,4,3,in E (direction),66
+match-100bc-99.csv,E32,3,3,,75
+match-1300-1399.csv,E1301,6,6,,1301
+match-1300-1399.csv,E1304a,4,3,west dusk (direction),1304
+match-1300-1399.csv,E1304b,4,4,,1304
+match-1300-1399.csv,E1366b,6,6,,1366
+match-1300-1399.csv,E1378,4,3,visible (date only),1378
+match-1300-1399.csv,E1385,3,3,,1385
+match-1300-1399.csv,E1391,4,2,visible (date only); evening (direction),1391
+match-1400-1499.csv,E1449,3,2,last seen (date only),1449
+match-1400-1499.csv,E1456,4,4,,1456
+match-1400-1499.csv,E1500,4,3,last seen (date only),1500
+match-1500-1599.csv,E1500,3,3,,1500
+match-1500-1599.csv,E1531,3,3,,1531
+match-1600-1700.csv,E1607,7,5,NW dusk; east (directions); note: 4 independent positions,1607
+match-1600-1700.csv,E1661,5,5,note: 4 independent positions (NPD-only dates count as positions),1661
+match-1600-1700.csv,E1665,5,5,note: 4 independent positions,1665
+match-1600-1700.csv,E1677,3,3,note: 3 independent positions,1677
+match-1600-1700.csv,E1682,5,5,note: 3 independent positions,1682
+match-300-499.csv,E20,3,3,,374
+match-500-699.csv,E500-04,4,3,dusk W (direction),530
+match-500-699.csv,E500-24,5,5,,607
+match-500-699.csv,E500-32,3,2,W after sunset (direction),626
+match-500-699.csv,E500-45,5,3,dawn east (direction); magnitude-only sighting,676
+match-700-899.csv,E760,4,2,dusk W x2 (directions),760
+match-700-899.csv,E837,10,10,,837
+match-900-999.csv,E0905,4,4,,905 (sign Gemini and the tail-end position counted as positions)
+match-900-999.csv,E0989,5,4,dusk NW (direction),989
+match-pre-100bc.csv,E23,3,0,east/north/west (directions only),-239

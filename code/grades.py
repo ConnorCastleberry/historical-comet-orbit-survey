@@ -71,6 +71,39 @@ import re
 from collections import defaultdict
 
 ALT_CHECKED_FILES = {"match-1500-1599.csv", "match-1600-1700.csv", "match-fixdates.csv"}
+THRESH = {"npos": 3, "wf": 1e-3, "rivals": 2}   # thresholds of the rule (Section 4); varied in threshold_sensitivity.py
+POSCOUNTS = os.path.join(ROOT, "data", "derived", "positional_counts.csv")
+ALTCREDIT = os.path.join(ROOT, "data", "derived", "altitude_credit.csv")
+
+
+def positional_counts(path=POSCOUNTS):
+    """{(match file, event id): number of non-positional observations in the encoding}.
+    Hand-coded for every sub-event that reaches PLAUSIBLE or STRONG on the observation count
+    alone (direction-only, date-only and magnitude-only sightings are not positions)."""
+    out = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                out[(r["file"], r["event_id"])] = int(r["n_obs_encoded"]) - int(r["n_positions"])
+    return out
+
+
+def altitude_credit(path=ALTCREDIT):
+    """{(match file, event id, comet, T_best): result} of the dark-sky altitude test
+    (altitude_credit.py) for rows in match files that had no altitude filter."""
+    out = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                out[(r["file"], r["event_id"], r["comet"], r["T_best"])] = r["result"]
+    return out
+
+
+def strong_but_altitude(m, full_fit, pos=None):
+    """True if the row meets every STRONG criterion except the altitude check."""
+    return _row_rule_grade(dict(m, _file="match-1600-1700.csv"),
+                           {("match-1600-1700.csv", m.get("event_id", "")): full_fit.get((m["_file"], m.get("event_id", "")), set())},
+                           pos, None, alt_override=True) == "STRONG"
 RANK = {"STRONG": 0, "PLAUSIBLE": 1, "WEAK": 2, "REJECTED": 3, "NO FIT": 4, "": 5}
 
 
@@ -94,7 +127,7 @@ def _expand_ids(s):
     return out
 
 
-def _row_rule_grade(m, full_fit):
+def _row_rule_grade(m, full_fit, pos=None, altc=None, alt_override=False):
     cl = m["classification"]
     if cl == "UNMATCHED" or not m.get("comet"):
         return "NO FIT"
@@ -104,21 +137,24 @@ def _row_rule_grade(m, full_fit):
     notes = m.get("notes", "")
     wf = _num(m.get("window_fraction"), 1.0)
     pm = re.search(r"(\d+) independent position", notes)
-    npos = min(n_ok, float(pm.group(1))) if pm else n_ok
-    if re.search(r"\bWEAK\b|no position|very weak|direction only|date only", notes) or npos <= 2:
+    npos = n_ok
+    if pos is not None and (m["_file"], m.get("event_id", "")) in pos:
+        npos = max(0.0, n_ok - pos[(m["_file"], m.get("event_id", ""))])   # satisfied positions (lower bound)
+    if pm:
+        npos = min(npos, float(pm.group(1)))
+    if re.search(r"\bWEAK\b|no position|very weak|direction only|date only", notes) or npos < THRESH["npos"]:
         return "WEAK"
-    alt = m["_file"] in ALT_CHECKED_FILES or bool(re.search(r"altitude|max_alt|dark alt|alt >=|alt>=", notes, re.I))
+    alt = alt_override or m["_file"] in ALT_CHECKED_FILES or bool(re.search(r"altitude|max_alt|dark alt|alt >=|alt>=", notes, re.I))
+    if not alt and altc is not None:
+        alt = altc.get((m["_file"], m.get("event_id", ""), m.get("comet", ""), m.get("T_best", ""))) == "pass"
     others = len(full_fit.get((m["_file"], m.get("event_id", "")), set()) - {re.sub(r"\s*\(.*", "", m["comet"])})
     full = n_ok >= _num(m.get("n_obs_total"), 99)
-    if alt and wf <= 1e-3 and (cl == "KNOWN-CONFIRMED" and others <= 2 or full and others == 0):
+    if alt and wf <= THRESH["wf"] and (cl == "KNOWN-CONFIRMED" and others <= THRESH["rivals"] or full and others == 0):
         return "STRONG"
     return "PLAUSIBLE"
 
 
-def rule_grades(root=ROOT):
-    """{Master ID: rule grade} for every record, and {Event ID: rule grade} for every event.
-    Records without a match row are 'NOT TESTED'.  The altitude rule is applied to the event rule
-    grades in the same way as to the published grades (events listed by altitude_downgrades())."""
+def load_match_rows(root=ROOT):
     rows = []
     for fn in sorted(glob.glob(os.path.join(root, "data", "matches", "match-*.csv"))):
         with open(fn, encoding="utf-8") as f:
@@ -127,14 +163,29 @@ def rule_grades(root=ROOT):
                 m["_file"] = os.path.basename(fn)
                 m["classification"] = m.get("classification", "").upper().replace("_", "-")
                 rows.append(m)
+    return rows
+
+
+def full_fits(rows):
     full_fit = defaultdict(set)
     for m in rows:
         if m["classification"] != "UNMATCHED" and m.get("comet") and _num(m.get("n_obs_total"), 0) > 0 \
                 and _num(m.get("n_obs_ok"), 0) >= _num(m.get("n_obs_total"), 0):
             full_fit[(m["_file"], m.get("event_id", ""))].add(re.sub(r"\s*\(.*", "", m["comet"]))
+    return full_fit
+
+
+def rule_grades(root=ROOT, fixed=True):
+    """{Master ID: rule grade} for every record, and {Event ID: rule grade} for every event.
+    Records without a match row are 'NOT TESTED'.  The altitude rule is applied to the event rule
+    grades in the same way as to the published grades (events listed by altitude_downgrades())."""
+    rows = load_match_rows(root)
+    full_fit = full_fits(rows)
+    pos = positional_counts() if fixed else None
+    altc = altitude_credit() if fixed else None
     by_src = defaultdict(list)
     for m in rows:
-        g = _row_rule_grade(m, full_fit)
+        g = _row_rule_grade(m, full_fit, pos, altc)
         for i in _expand_ids(m.get("record_ids", "")) or [i for i in re.split(r"[;,|\s]+", m.get("record_ids", "")) if i]:
             by_src[i].append(g)
     rec, ev, rec_ev = {}, {}, {}

@@ -10,6 +10,8 @@ the event dates within a year, with the N-body osculating orientation of that re
 over the window intersected with the event dates +- 365 d (step 2 d, refined), as in the era runs.
 The 1607 event is not repeated: its era run already scanned all candidate comets with the same
 encoding.  Output: data/strong_cases/rivals_review_encoding.csv and a summary on stdout.
+With --sensitivity: the same scan with the uniform 60 % min_ok rule and with every rival's M1
+capped at the attributed comet's value (data/strong_cases/rivals_sensitivity.csv).
 """
 import csv
 import os
@@ -115,5 +117,54 @@ def main():
         w.writerows(rows)
 
 
+def sensitivity():
+    """Revision 9: rivals under the uniform min_ok rule of the scan (60 %) and with every rival
+    given the attributed comet's absolute magnitude (M1 cap).  Output:
+    data/strong_cases/rivals_sensitivity.csv."""
+    import math
+    C = candidates()
+    out = []
+    for key, (mk, min_rev, attributed) in EVENTS.items():
+        obs = mk()
+        n = len(obs)
+        m60 = n if n <= 2 else max(2, math.ceil(0.6 * n))
+        jds = [o.jd_ut() for o in obs]
+        e0, e1 = min(jds) - 365.25, max(jds) + 365.25
+        m1_att = min(cd["c"]["M1"] for cd in C if cd["c"]["name"].startswith(attributed))
+        for min_ok, cap in ((min_rev, None), (m60, None), (m60, m1_att), (n, m1_att)):
+            best = {}
+            for cd in C:
+                lo, hi = max(e0, cd["lo"]), min(e1, cd["hi"])
+                if hi <= lo:
+                    continue
+                c = dict(cd["c"])
+                if cap is not None:
+                    c["M1"] = min(c["M1"], cap)
+                r = match.scan(c, obs, lo, hi, step=2.0, min_ok=min_ok, max_solutions=10)
+                if not r["n_solutions"]:
+                    continue
+                b = 0
+                for s0 in r["solutions"][:3]:
+                    for s2 in match.scan(c, obs, s0["T_start"] - 3, s0["T_end"] + 3, step=0.25, min_ok=min_ok)["solutions"]:
+                        b = max(b, s2["n_ok"])
+                if b:
+                    nm = c["name"].split(" (")[0]
+                    best[nm] = max(best.get(nm, 0), b)
+            oth = {k: v for k, v in best.items() if not k.startswith(attributed)}
+            row = dict(event=key, n_obs=n, min_ok=min_ok, M1_cap="" if cap is None else cap,
+                       attributed_best=max([v for k, v in best.items() if k.startswith(attributed)] or [0]),
+                       rivals_min_ok=len(oth), rivals_all=sum(v == n for v in oth.values()),
+                       rivals=" ; ".join(f"{k} {v}/{n}" for k, v in sorted(oth.items())))
+            out.append(row)
+            print(row, flush=True)
+    with open(os.path.join(D, "strong_cases", "rivals_sensitivity.csv"), "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, list(out[0]))
+        w.writeheader()
+        w.writerows(out)
+
+
 if __name__ == "__main__":
-    main()
+    if "--sensitivity" in sys.argv:
+        sensitivity()
+    else:
+        main()

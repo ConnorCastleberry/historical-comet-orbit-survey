@@ -64,10 +64,19 @@ k=full.groupby([EV,"tot"])["phys"].nunique().reset_index(name="k")
 assert not k[EV].duplicated().any()
 chosen.to_csv(TAB+"table_lookelsewhere_encodings.csv",index=False)
 k_rows=full.groupby([EV,"tot"]).size().reset_index(name="k")   # previous definition (rows), for comparison
+# Lower bound (revision 9): count only comets with a catalogued absolute magnitude M1.  Comets without one
+# were scanned with the default M1 = 6, which may make a faint comet bright enough to "fit"; the median over
+# all comets is therefore an upper bound and the catalogued-M1 count a lower bound.
+_el=pd.concat([pd.read_csv(R+"elements.csv"),pd.read_csv(R+"elements_historic.csv")])
+_el["b"]=_el["name"].str.split(" (",regex=False).str[0].str.strip()
+_hasm1=set(_el.loc[_el["M1"].notna(),"b"])
+full=full.assign(hasM1=full["Candidate comet"].astype(str).str.split(" (",regex=False).str[0].str.split(" [",regex=False).str[0].str.strip().isin(_hasm1))
+k_m1=full[full.hasM1].groupby([EV,"tot"])["phys"].nunique().reindex(pd.MultiIndex.from_frame(k[[EV,"tot"]]),fill_value=0).reset_index(name="k")
 rows=[]
 for n in [1,2,3,4,5]:
-    s=k[k.tot==n].k; s0=k_rows[k_rows.tot==n].k
+    s=k[k.tot==n].k; s0=k_rows[k_rows.tot==n].k; sm=k_m1[k_m1.tot==n].k
     if len(s): rows.append(dict(n_obs=n,events=len(s),median_comets=s.median(),mean_comets=round(s.mean(),1),events_unique_fit=int((s==1).sum()),
+                                median_catM1=sm.median(),mean_catM1=round(sm.mean(),1),events_unique_catM1=int((sm==1).sum()),events_none_catM1=int((sm==0).sum()),
                                 rows_median=s0.median(),rows_unique=int((s0==1).sum())))
 le=pd.DataFrame(rows); le.to_csv(TAB+"table_lookelsewhere.csv",index=False); print(le)
 s1=sel[(sel.tot==1)&(sel.ok==1)]
@@ -120,13 +129,20 @@ f.to_csv(TAB+"table_graded_outcomes.csv",index=False)
 ps=TAB+"placebo_summary.csv"
 if os.path.exists(ps):
     p=pd.read_csv(ps); p=p[p.n_obs!="all >=3"]
-    xs=np.arange(len(p)); wdt=0.26
-    fig,ax=plt.subplots(figsize=(6,3.4))
+    xs=np.arange(len(p)); wdt=0.2
+    fig,ax=plt.subplots(figsize=(6.4,3.4))
     real=(p.real_plaus/p.events).values
-    for j,(nn,lab,c) in enumerate([("n1","randomised positions (N1)","#bababa"),("n3","rotated tracks (N3)","#2166ac")]):
+    sets=[("n1","randomised positions (N1)","#bababa"),("n3","rotated tracks (N3)","#2166ac"),("n5","Sun-relative shifts (N5)","#d6604d")]
+    sets=[x for x in sets if x[0]+"_plaus" in p.columns]
+    for j,(nn,lab,c) in enumerate(sets):
         y=p[nn+"_plaus"].values; lo=p[nn+"_plaus_lo"].values; hi=p[nn+"_plaus_hi"].values
-        ax.bar(xs+(j-1)*wdt,y,wdt,color=c,label=f"chance rate, {lab}",yerr=[y-lo,hi-y],capsize=2)
-    ax.bar(xs+wdt,real,wdt,color="#1b7837",label="fraction of real events")
+        ax.bar(xs+(j-len(sets)/2)*wdt,y,wdt,color=c,label=f"chance rate, {lab}",yerr=[y-lo,hi-y],capsize=2)
+    # sampling uncertainty of the real fractions (Wilson 1-sigma interval; 7, 10 and 1 events)
+    def _wil(k,n,z=1.0):
+        ph=k/n; d=1+z*z/n; c=(ph+z*z/(2*n))/d; h=z*np.sqrt(ph*(1-ph)/n+z*z/(4*n*n))/d; return c-h,c+h
+    rl,rh=zip(*[_wil(k,n) for k,n in zip(p.real_plaus,p.events)])
+    ax.bar(xs+(len(sets)/2)*wdt,real,wdt,color="#1b7837",label="fraction of real events",
+           yerr=[real-np.array(rl),np.array(rh)-real],capsize=2)
     ax.set_xticks(xs); ax.set_xticklabels([f"{a} ({b} events)" for a,b in zip(p.n_obs,p.events)])
     ax.set_xlabel("Positional observations per event"); ax.set_ylabel("Fraction of events with a\nPLAUSIBLE-level fit")
     ax.legend(frameon=False,fontsize=7); plt.tight_layout(); plt.savefig(OUT+"fig3_placebo.png",dpi=300); plt.close()

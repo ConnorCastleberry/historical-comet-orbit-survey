@@ -1,6 +1,6 @@
 # E0285: Comet of 676 (C/676 P1) = C/1743 X1 (de Cheseaux), return n = 3
 
-**Rule grade:** PLAUSIBLE. **Reviewed (published) grade:** STRONG. **Decision:** STRONG.
+**Rule grade:** STRONG. **Reviewed (published) grade:** STRONG. **Decision:** STRONG.
 
 **Reason.** Meets every criterion of the rule once the review's altitude check is included (the 500-699 era run had no altitude filter, so the mechanical row could not be STRONG): >= 3 independent positions, window fraction < 1e-3, literature link (Meyer and Kronk 2025, T 676 Nov 4) confirmed with no rival orbit.
 

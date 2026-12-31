@@ -1,0 +1,52 @@
+event,year,fitted_comet,fitted_return_n,identification,published_orbit,q_pub,q_fit,pole_angle,perihelion_angle,verdict,note
+E0096,85.4,C/1924 R1,1,,,,,,,no identification,no identification
+E0271,626.2,153P/Ikeya-Zhang,3,,,,,,,no identification,no identification
+E0281,668.4,C/1924 R1,1,C/668 E1,,,,,,no published orbit,C/668 E1 (no orbit in SBDB)
+E0281,668.4,C/1930 F1,3,C/668 E1,,,,,,no published orbit,C/668 E1 (no orbit in SBDB)
+E0281,668.4,C/1987 B2,2,C/668 E1,,,,,,no published orbit,C/668 E1 (no orbit in SBDB)
+E0281,668.4,C/1785 E1,1,C/668 E1,,,,,,no published orbit,C/668 E1 (no orbit in SBDB)
+E0281,668.4,C/1743 X1,3,C/668 E1,,,,,,no published orbit,C/668 E1 (no orbit in SBDB)
+E0299,738.2,C/1861 G1,3,,,,,,,no identification,no identification
+E0321,838.9,C/1843 D1,2,,,,,,,no identification,no identification
+E0414,1066.2,C/1846 J1,2,1P/Halley,periodic,,,,,CONTRADICTED (different body from the known periodic return),Halley 1066
+E0414,1066.2,C/1855 L1,3,1P/Halley,periodic,,,,,CONTRADICTED (different body from the known periodic return),Halley 1066
+E0414,1066.2,C/1885 R1,3,1P/Halley,periodic,,,,,CONTRADICTED (different body from the known periodic return),Halley 1066
+E0414,1066.2,C/1930 F1,2,1P/Halley,periodic,,,,,CONTRADICTED (different body from the known periodic return),Halley 1066
+E0414,1066.2,C/1936 O1,1,1P/Halley,periodic,,,,,CONTRADICTED (different body from the known periodic return),Halley 1066
+E0414,1066.2,C/1939 H1,2,1P/Halley,periodic,,,,,CONTRADICTED (different body from the known periodic return),Halley 1066
+E0414,1066.2,C/1987 B2,1,1P/Halley,periodic,,,,,CONTRADICTED (different body from the known periodic return),Halley 1066
+E0414,1066.2,C/1785 E1,1,1P/Halley,periodic,,,,,CONTRADICTED (different body from the known periodic return),Halley 1066
+E0414,1066.2,C/1857 Q1,1,1P/Halley,periodic,,,,,CONTRADICTED (different body from the known periodic return),Halley 1066
+E0481,1264.5,C/1843 D1,1,C/1264 N1,C/1264 N1,0.825,0.005,156.4,40.2,CONTRADICTED,
+E0481,1264.5,C/1882 R1-A,1,C/1264 N1,C/1264 N1,0.825,0.008,156.3,39.8,CONTRADICTED,
+E0481,1264.5,C/1886 H1,2,C/1264 N1,C/1264 N1,0.825,0.271,76.1,67.3,CONTRADICTED,
+E0481,1264.5,C/1955 L1,2,C/1264 N1,C/1264 N1,0.825,0.535,90.1,94.7,CONTRADICTED,
+E0481,1264.5,C/1970 K1,1,C/1264 N1,C/1264 N1,0.825,0.009,154.7,39.7,CONTRADICTED,
+E0481,1264.5,C/1987 B2,1,C/1264 N1,C/1264 N1,0.825,0.396,33.3,27.1,consistent,
+E0481,1264.5,C/1743 X1,1,C/1264 N1,C/1264 N1,0.825,0.22,52.1,99.8,CONTRADICTED,
+E0493,1305.0,C/1843 D1,1,C/1304 Y1,C/1304 Y1,0.65,0.005,88.7,89.4,CONTRADICTED,
+E0493,1305.0,C/1941 B1,2,C/1304 Y1,C/1304 Y1,0.65,0.898,117.5,37.3,CONTRADICTED,
+E0493,1305.0,C/1955 L1,2,C/1304 Y1,C/1304 Y1,0.65,0.535,58.5,36.9,CONTRADICTED,
+E0493,1305.0,C/1970 K1,1,C/1304 Y1,C/1304 Y1,0.65,0.009,107.9,89.4,CONTRADICTED,
+E0493,1305.0,C/1743 X1,1,C/1304 Y1,C/1304 Y1,0.65,0.22,73.0,87.1,CONTRADICTED,
+E0528,1385.8,C/1961 T1,1,12P/Pons-Brooks,periodic,,,,,CONTRADICTED (different body from the known periodic return),12P 1385 (T 1385-11-06)
+E0550,1450.0,C/1846 J1,1,C/1449 Y1,C/1449 Y1,0.327,0.637,5.7,107.2,CONTRADICTED,
+E0550,1450.0,C/1939 H1,1,C/1449 Y1,C/1449 Y1,0.327,0.527,28.4,61.3,CONTRADICTED,
+E0550,1450.0,C/1961 T1,1,C/1449 Y1,C/1449 Y1,0.327,0.686,8.9,148.6,CONTRADICTED,
+E0556,1457.8,C/1911 O1,2,C/1457 T1,,,,,,no published orbit,no SBDB orbit for the autumn 1457 comet (SBDB C/1457 L1 is the June comet)
+E0576,1502.9,C/1843 D1,1,,,,,,,no identification,no identification
+E0608,1557.8,C/1911 O1,1,C/1557 T1,C/1557 T1,0.5,0.488,47.7,114.7,CONTRADICTED,
+E0635,1596.5,C/1939 H1,1,C/1596 N1,C/1596 N1,0.567,0.527,20.1,48.0,CONTRADICTED,
+E0658,1661.9,153P/Ikeya-Zhang,1,C/1661 Dec comet,,,,,,CONTRADICTED (no 153P perihelion in Dec 1661),153P passed perihelion 1661-01-27 (E0657); it cannot return in Dec 1661
+E0660,1665.2,C/1855 L1,1,C/1665 F1,C/1665 F1,0.106,0.568,56.0,148.1,CONTRADICTED,
+E0660,1665.2,C/1939 H1,1,C/1665 F1,C/1665 F1,0.106,0.527,72.5,113.4,CONTRADICTED,
+E0660,1665.2,C/1987 B2,1,C/1665 F1,C/1665 F1,0.106,0.396,129.4,130.3,CONTRADICTED,
+E0666,1677.3,C/1886 H1,1,C/1677 H1,C/1677 H1,0.281,0.266,48.3,111.7,CONTRADICTED,
+E0666,1677.3,C/1987 B2,1,C/1677 H1,C/1677 H1,0.281,0.396,131.3,114.2,CONTRADICTED,
+E0675,1686.6,C/1911 O1,1,C/1686 R1,C/1686 R1,0.336,0.488,34.7,23.5,consistent,
+E0535,1402.2,C/1743 X1,1,C/1402 D1,C/1402 D1,0.38,0.22,57.8,35.0,CONTRADICTED,attributed: C/1743 X1 n=1
+E0575,1500.3,C/1861 J1,1,C/1500 H1,C/1500 H1,1.11,0.829,27.3,33.9,consistent,attributed: C/1861 J1 n=1
+E0492,1304.1,C/1939 H1,1,C/1304 C1,C/1304 C1,0.84,0.527,138.8,97.2,CONTRADICTED,graded fit (reviewed PLAUSIBLE)
+E0493,1305.0,C/1941 B1,2,C/1304 Y1,C/1304 Y1,0.65,0.898,117.5,37.3,CONTRADICTED,graded fit (reviewed PLAUSIBLE)
+E0660,1665.2,C/1846 J1,1,C/1665 F1,C/1665 F1,0.106,0.637,51.8,90.0,CONTRADICTED,graded fit (reviewed PLAUSIBLE)
+E0666,1677.3,C/1987 B2,1,C/1677 H1,C/1677 H1,0.281,0.396,131.3,114.2,CONTRADICTED,graded fit (reviewed PLAUSIBLE)

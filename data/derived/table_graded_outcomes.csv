@@ -1,6 +1,6 @@
 ID,Event / date,Comet,Verdict,Status,Master event IDs,Rule grade (event),Reviewed grade (event)
 F01,"1402 Feb-Mar (Great Comet of 1402, C/1402 D1)","C/1743 X1 (de Cheseaux), return n=1",strong,"Previously published: Hiorter 1746, Olbers, Holetschek; Meyer & Kronk 2025 (back-integration, T ~1402-03-25). Independently confirmed here. (records/literature_known_ids.csv wrongly marks it 'disputed'.)",E0535,WEAK,STRONG
-F02,676 Aug-Oct (C/676 P1),"C/1743 X1 (de Cheseaux), return n=3",strong,"Previously published: Meyer & Kronk 2025 (their favoured previous apparition, T 676-11-04).",E0285,PLAUSIBLE,STRONG
+F02,676 Aug-Oct (C/676 P1),"C/1743 X1 (de Cheseaux), return n=3",strong,"Previously published: Meyer & Kronk 2025 (their favoured previous apparition, T 676-11-04).",E0285,STRONG,STRONG
 F03,1500 Apr-Jul (C/1500 H1),"C/1861 J1 (Tebbutt), return n=1",strong,"Previously published: Hasegawa & Nakano 1995 (PASJ 47, 699); Branham 2014 (RMxAA 50, 109; 'highly probable', P 361 yr). Confirmed.",E0575,PLAUSIBLE,STRONG
 F04,1110 May-Jul (C/1110 K1),"C/1861 J1 (Tebbutt), return n=2",plausible-to-strong (best current fit),"NEW (not proposed before, as far as we found). Competes with the published 273P/Pons-Gambart link (Kanda 1972; Hasegawa 1979, parabola from 3 rough positions).",E0435,NO FIT,PLAUSIBLE
 F05,1032 Jul / 1034 Sep,"C/1743 X1 (de Cheseaux), return n=2",plausible (1032 and 1034 equally good),1032: proposed by Hiorter / listed by Meyer & Kronk 2025 (who prefer 676 over 1032). 1034 as the n=2 return: new alternative.,"E0393, E0396",WEAK,PLAUSIBLE
@@ -25,7 +25,7 @@ F23,1108 (Syriac 1 June; Ibn 'Idhari; Ibn al-Athir s.a. 501),uncatalogued comet?
 F24,1474 Aug-Sep (Ibn Iyas),uncatalogued comet?,weak-to-plausible (single witness),Not found in the catalogues we could reach.,E0567,WEAK,WEAK
 F25,1460-02 / 1555-10 / 1618-03 (Vietnam 翼; Shanxi 昴->斗; Shandong 虛),no catalogue orbit fits,"weak-to-plausible (uncatalogued, speculative)",vietnam-037 is in Ho 1962 (No. 28) / Okazaki; the two gazetteer records not found in catalogues.,"E0559, E0606, E0643",WEAK; NO FIT; NOT TESTED,WEAK; NO FIT; NOT TESTED
 F26,"1737-07 (Gazetteer, 婁)",109P/Swift-Tuttle (1737 return),strong (known return),"Return already published (1737 Kegler observation; Yau, Yeomans & Weissman 1994); this Chinese record may add a position (unverified).",E0688,NOT TESTED,NOT TESTED
-F27,"1449-12 .. 1450-01 (C/1449 Y1, Toscanelli's comet)","C/1858 L1 (great Donati): impossible; C/1855 L1 (Donati 1855, period unknown): non-diagnostic",rejected (C/1858 L1); weak (C/1855 L1),E1449 is C/1449 Y1 (Toscanelli; orbit by Celoria).,E0550,PLAUSIBLE,WEAK
+F27,"1449-12 .. 1450-01 (C/1449 Y1, Toscanelli's comet)","C/1858 L1 (great Donati): impossible; C/1855 L1 (Donati 1855, period unknown): non-diagnostic",rejected (C/1858 L1); weak (C/1855 L1),E1449 is C/1449 Y1 (Toscanelli; orbit by Celoria).,E0550,WEAK,WEAK
 F28,373 (Former Qin 'Chiyou banner' comet),"C/1969 Y1 (Bennett), return n=1",rejected (373); weak (374 Tianshi),-,"E0190, E0192",NO FIT; WEAK,NO FIT; WEAK
 F29,-612 (bo into the Northern Dipper) etc.,"C/1881 K1, return n=1 (~-567)",weak,-612 is also a (disputed) Halley candidate.,"E0003, E0004, E0005",WEAK,WEAK
 F30,-2259 / -931,C/1995 O1 Hale-Bopp; C/1811 F1,rejected / untestable,Hale-Bopp previous perihelion -2250 (Sekanina & Kracht 2017).,E0002,WEAK,WEAK

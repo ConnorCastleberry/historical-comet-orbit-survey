@@ -31,7 +31,7 @@ E0420,PLAUSIBLE,1075.8781,match-1000-1099.csv E1000-38,C/1970 K1 (White-Ortiz-Bo
 E0422,PLAUSIBLE,1080.6079,match-1000-1099.csv E1000-40,C/1936 O1 (Kaho-Kozik-Lis),1080-07-25.74,predicted_returns n=1,2,0,2,0,0,0,FAIL,,1080-08-10*:-5 1080-08-10*:-5
 E0431,STRONG,1105.9438,review F09,C/1843 D1 (Great March comet),1106-01-27.0,predicted_returns n=1,6,5,1,1,0,0,pass,,1106-02-06:31 1106-02-09:8 1106-02-10*:11 1106-02-13:16 1106-02-15:19 1106-02-16:12
 E0435,PLAUSIBLE,1110.5,review F04,C/1861 J1 (Great comet),1110-05-16.0,predicted_returns n=2,14,11,8,1,0,0,pass,,1110-05-29:7 1110-05-29*:5 1110-05-31*:10 1110-06-01:10 1110-06-06*:42 1110-06-08*:50 1110-06-09*:52 1110-06-10*:52 1110-06-11:49 1110-06-11*:52 1110-06-12*:51 1110-06-14:49 1110-06-15:69 1110-07-11:64
-E0446,PLAUSIBLE (new object),1138.4548,lead verdict F20 (records/deep-encyclopedias_notes.md): unid,,,,0,0,0,0,0,0,not testable (no orbit),,
+E0446,PLAUSIBLE (new object),1138.4548,lead verdict F10 (leads/kreutz.md): Kreutz: previous perihel,,,,0,0,0,0,0,0,not testable (no orbit),,
 E0484,PLAUSIBLE,1273.1301,review F13,153P/Ikeya-Zhang,1273-02-05.0,predicted_returns n=2,2,2,1,0,0,0,pass,,1273-02-17:16 1273-04-09*:76
 E0491,PLAUSIBLE,1301.5,match-1300-1399.csv E1301,1P/Halley,1301-10-24.77,N-body passage 1301-10-27,5,5,5,2,0,0,pass,,1301-09-14*:69 1301-09-16*:66 1301-09-18*:58 1301-10-01*:28 1301-10-09*:21
 E0492,PLAUSIBLE,1304.0915,match-1300-1399.csv E1304a,C/1939 H1 (Jurlof-Achmarof-Hassel),1304-01-04.96,predicted_returns n=3,3,3,2,2,0,0,pass,,1304-02-03*:30 1304-02-03:30 1304-02-07*:54
