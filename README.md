@@ -7,7 +7,7 @@ This repository holds the data and code behind a survey that tests 2,334 histori
 
 ## Source catalogue
 
-Castleberry, C. 2027, Historical comet and guest-star records and orbit-test code, Zenodo, doi:10.5281/zenodo.XXXXXXX (GitHub: ConnorCastleberry/ancient-comet-records)
+Castleberry, C. 2027, Historical comet and guest-star records and orbit-test code, Zenodo, doi:10.5281/zenodo.25843919 (GitHub: ConnorCastleberry/ancient-comet-records)
 
 ## Directory layout
 
@@ -86,6 +86,10 @@ Expected output of `make_figures.py` (paper grades = rule grades since revision 
 - `validate.py` reproduces the machine output of `data/validation.md` exactly.
 - The placebo, altitude and sensitivity scripts do not use the hand-coded observations of the per-era drivers. They re-encode every event uniformly from `data/comet_records_master.csv` (`code/uniform_obs.py`: one observation per dated record that names a recognised mansion or asterism; first position named; capital of the culture as site), so that real and randomised events are treated identically. This encoding is stricter than the hand encoding (a median of 2 rather than 10 distinct comets fits a single-position event), so its chance rates probably underestimate those of the hand-encoded grades; they are not formal bounds. Random seeds are fixed (`--seed`, default 20261219), and the outputs are reproducible.
 - Expected output of `placebo_null.py` (82 events, all library comets): N3 per-event chance of a fit to >= 3 positions 0.090 (3 obs 0.070, 4-5 obs 0.172, 6-10 obs 0.036), unique complete fit 0.033; expected chance events 7.4 (real 18) and 2.7 (real 7). N5 (Sun-relative, 30-330 d): 0.200, unique 0.051; expected 16.4 (real 18) and 4.2 (real 7); N5b (90-270 d) 16.4 and 3.9. The `--cands modern` and `--slop 6` runs shipped (placebo_*_modern.*, placebo_*_slop6.*) are from the earlier 85-event sample (`--keep-noncomets`): 0.075, unique 0.024, 6.4 (real 18) and 2.1 (real 8); and 0.122, 10.3 (real 23). The sky region of each mansion or asterism is computed at the epoch of each observation (an earlier version cached it per century at the first epoch requested, which made results depend on the order of evaluation).
+
+## Release copy of the catalogue (Zenodo v1.0)
+
+`data/release/comet_records_release.csv` and `.xlsx`, built by `python3 code/build_release.py`, are the catalogue as deposited at Zenodo (doi:10.5281/zenodo.25843919). They carry the grade of the orbit-test rule for each record and event, keep the earlier expert-review verdicts as notes, and apply the corrections listed in `data/release/ERRATA.md`. The master files in `data/` are unchanged so that the analysis reproduces exactly.
 
 ## Licence
 
