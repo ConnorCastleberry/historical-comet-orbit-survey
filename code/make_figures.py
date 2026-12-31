@@ -74,9 +74,9 @@ k=full.groupby([EV,"tot"])["phys"].nunique().reset_index(name="k")
 assert not k[EV].duplicated().any()
 chosen.to_csv(TAB+"table_lookelsewhere_encodings.csv",index=False)
 k_rows=full.groupby([EV,"tot"]).size().reset_index(name="k")   # previous definition (rows), for comparison
-# Lower bound (revision 9): count only comets with a catalogued absolute magnitude M1.  Comets without one
-# were scanned with the default M1 = 6, which may make a faint comet bright enough to "fit"; the median over
-# all comets is therefore an upper bound and the catalogued-M1 count a lower bound.
+# Catalogued-M1 count (revision 9): count only comets with a catalogued absolute magnitude M1.  Comets without
+# one were scanned with the default M1 = 6, which may make a faint comet bright enough to "fit"; the two counts
+# give a plausible range, not strict bounds (default M1 = 6 is not the faintest possible value).
 _el=pd.concat([pd.read_csv(R+"elements.csv"),pd.read_csv(R+"elements_historic.csv")])
 _el["b"]=_el["name"].str.split(" (",regex=False).str[0].str.strip()
 _hasm1=set(_el.loc[_el["M1"].notna(),"b"])

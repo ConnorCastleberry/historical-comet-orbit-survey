@@ -2,7 +2,7 @@
 
 **Rule grade:** REJECTED. **Reviewed (published) grade:** STRONG. **Decision:** STRONG by review (rule grade WEAK).
 
-**Reason.** One positional observation (Kui) and four dated directional, daylight or date-only sightings; the rule requires three positional observations. The review tested de Cheseaux's comet record by record (the era run had not included it), found all five sightings satisfied in a 7-d interval of a 354-yr window at z = 0.06 from the N-body prediction, and an independent agreement with the literature T (Meyer and Kronk 2025, T 1402 Mar 25). The attribution therefore replaces the mechanical match (C/1911 O1).
+**Reason.** One positional observation (Kui) and four dated directional, daylight or date-only sightings; the rule requires three positional observations. The review tested de Cheseaux's comet record by record (the era run had not included it), found all five sightings satisfied in a 7-d interval of a 354-yr window at z = 0.06 from the N-body prediction, and agreement with the literature T (Meyer and Kronk 2025, T 1402 Mar 25), which is not independent because the period of C/1743 X1 is taken from the same source. The attribution therefore replaces the mechanical match (C/1911 O1).
 
 **Records (10).** M01473, M01474, M01475, M01476, M01477, M01478, M01479, M01480, M01481, M01482
 
