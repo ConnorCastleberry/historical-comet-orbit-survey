@@ -186,7 +186,10 @@ STRAY_RECORD_IDS = {
 def _drop_stray(m):
     bad = STRAY_RECORD_IDS.get((m["_file"], m.get("event_id", "")))
     if bad and m.get("record_ids"):
-        toks = [t for t in re.split(r";", m["record_ids"]) if re.sub(r"\(.*", "", t).strip() not in bad]
+        toks = []
+        for t in re.split(r";", m["record_ids"]):
+            ids = _expand_ids(t) if ".." in t else [t]   # ranges such as persian-ottoman-other-012..014
+            toks += [i for i in ids if re.sub(r"\(.*", "", i).strip() not in bad]
         m["record_ids"] = ";".join(toks)
     return m
 
